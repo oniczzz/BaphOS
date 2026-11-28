@@ -3,3 +3,4 @@ __pycache__/
 /build/
 icon-theme.cache
 niri/fx.kdl
+kitty/theme.conf

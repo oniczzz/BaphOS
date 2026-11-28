@@ -56,7 +56,11 @@ link quickshell/baphos       "$H/.config/quickshell/baphos"
 link bin/niri-window-switch   "$H/.local/bin/niri-window-switch"   # Mod+Tab: список окон
 link bin/baphos-shot          "$H/.local/bin/baphos-shot"          # Mod+Shift+S: вырезать, сохранить, скопировать
 link bin/baphos-save-monitors "$H/.local/bin/baphos-save-monitors" # Настройки → Экран → Сохранить
+link bin/baphos-theme         "$H/.local/bin/baphos-theme"         # тема оформления: цвета kitty и fish (Настройки → Вид)
 link kitty                   "$H/.config/kitty"                  # терминал по умолчанию
+# тема оформления (Store: ~/.local/state/baphos/settings.json → theme; по умолчанию baphos)
+THEME_NAME="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("theme") or "baphos")' "$H/.local/state/baphos/settings.json" 2>/dev/null || echo baphos)"
+"$REPO/bin/baphos-theme" "$THEME_NAME" || "$REPO/bin/baphos-theme" baphos
 # терминал по умолчанию для xdg-terminal-exec (Nautilus «Открыть в терминале» и т.п.)
 printf 'kitty.desktop\n' >"$H/.config/xdg-terminals.list"
 link foot/foot.ini            "$H/.config/foot/foot.ini"          # запасной терминал

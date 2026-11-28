@@ -1,0 +1,38 @@
+{
+    "id": "baphos",
+    "title": "BaphOS",
+    "description": "Пиксель-арт, чёрный и алый, вымышленный вирус культа",
+    "assets": "assets",
+    "startStyle": "persona",
+    "colors": {
+        "bg": "#000000",
+        "bgAlt": "#0a0a0a",
+        "coal": "#161212",
+        "scarlet": "#ff1a1a",
+        "crimson": "#a00000",
+        "blood": "#6b0000",
+        "dried": "#3a0000",
+        "text": "#d8d8d8",
+        "dim": "#787070",
+        "face": "#140909",
+        "faceHover": "#1e0c0c",
+        "bevelHi": "#a31414",
+        "bevelHiIn": "#4a0505",
+        "bevelLo": "#000000",
+        "bevelLoIn": "#260707"
+    },
+    "fonts": {
+        "font": "Monocraft",
+        "fontPx": 16,
+        "fontNum": "Monocraft",
+        "fontGothic": "Jacquard 24",
+        "fontMono": "Monocraft"
+    },
+    "wallpapers": [
+        ["crimson-moon", "Багровая луна"],
+        ["ritual", "Ритуал"],
+        ["forest", "Лес"],
+        ["cathedral", "Собор"],
+        ["sigil", "Сигил"]
+    ]
+}

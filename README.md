@@ -160,9 +160,20 @@ quickshell/   оболочка: shell, Taskbar, StartMenu, Settings, Widgets, Wa
               Notifications, KeyScroll, Story(+Overlay, Ritual, Basement), Theme, Store
 niri/         baphos.kdl — оформление, анимации, клавиши, правила
 kitty/ foot/ fish/ fastfetch/ gtk/ qt/ fontconfig/   темы программ
+themes/       темы оформления: themes/<имя>/theme.json (палитра, шрифты, обои, стиль Пуска),
+              kitty.conf и fish.fish (цвета терминала); список — themes/index.json
 sddm/         экран входа
 fonts/        шрифты (OFL, MIT)
 ```
+
+## Темы
+
+Оформление вынесено в `themes/<имя>/`. Тема выбирается в **Настройки → Вид → Тема** и меняет оболочку на лету;
+цвета kitty и fish переключает `baphos-theme <имя>` (его зовут Настройки; открытые окна kitty перечитывают конфиг,
+fish — в новых окнах). Стиль Пуска выбирается там же, отдельно от темы («Как у темы» или конкретный стиль).
+
+Новая тема: скопировать `themes/baphos/` в `themes/<имя>/`, поменять `theme.json` (`assets` — папка с графикой
+относительно оболочки, например `themes/<имя>/assets`), добавить строку в `themes/index.json`.
 
 ## Лицензии
 

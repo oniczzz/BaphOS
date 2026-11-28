@@ -10,7 +10,8 @@ Singleton {
     readonly property string dir: Quickshell.env("HOME") + "/.local/state/baphos"
     readonly property alias data: adapter
 
-    readonly property var wallpapers: ["crimson-moon", "ritual", "forest", "cathedral", "sigil"]
+    // обои текущей темы (themes/<тема>/theme.json)
+    readonly property var wallpapers: Theme.wallpaperIds
 
     function resetStory() {
         adapter.storyStage = 0;
@@ -37,6 +38,8 @@ Singleton {
 
         JsonAdapter {
             id: adapter
+            property string theme: "baphos"     // тема оформления: themes/<имя>/ (Настройки → Вид)
+            property string startStyle: "theme" // стиль Пуска: theme (как у темы) | persona
             property string wallpaper: "crimson-moon"
             property bool animations: true      // живые обои и мозаика
             property bool widgets: true         // Гримуар, Око системы, Литания

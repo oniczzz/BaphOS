@@ -39,17 +39,43 @@ FloatingWindow {
     Component { id: powerPage; SetPower {} }
     Component { id: appsPage; SetApps {} }
 
+    // ── темы: список из themes/index.json; смена — оболочка на лету, терминал — скриптом baphos-theme ──
+    property var themes: [["baphos", "BaphOS"]]
+    FileView {
+        path: Theme.themesDir + "/index.json"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: { try { win.themes = JSON.parse(text()); } catch (e) { console.warn("themes/index.json:", e); } }
+    }
+    function setTheme(name) {
+        if (name === Theme.id) return;
+        Store.data.theme = name;
+        Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/baphos-theme", name]);
+    }
+
     // ── Вид: обои и переключатели ──
     Component {
         id: lookPage
         Column {
             spacing: 14
-            SetTitle { text: "Вид"; hint: "Обои: клик — поставить (переход мозаикой). Ещё: Win+Shift+W." }
+            SetTitle { text: "Вид"; hint: "Тема меняет палитру, шрифты, обои, звуки и цвета терминала. Обои: клик — поставить (переход мозаикой). Ещё: Win+Shift+W." }
+            Choice {
+                label: "Тема"
+                options: win.themes
+                current: Theme.id
+                onPicked: v => win.setTheme(v)
+            }
+            Choice {
+                label: "Стиль Пуска"
+                options: [["theme", "Как у темы"], ["persona", "Persona"]]
+                current: Store.data.startStyle
+                onPicked: v => Store.data.startStyle = v
+            }
             Grid {
                 columns: 3
                 spacing: 10
                 Repeater {
-                    model: [["crimson-moon", "Багровая луна"], ["ritual", "Ритуал"], ["forest", "Лес"], ["cathedral", "Собор"], ["sigil", "Сигил"]]
+                    model: Theme.wallpapers
                     Item {
                         required property var modelData
                         readonly property bool cur: Store.data.wallpaper === modelData[0]
@@ -112,7 +138,7 @@ FloatingWindow {
         path: "/proc/uptime"
         onLoaded: { const s = Math.floor(Number(text().split(" ")[0])); win.uptime = Math.floor(s / 3600) + " ч " + Math.floor(s % 3600 / 60) + " мин"; }
     }
-    FileView { path: Theme.asset("../VERSION"); onLoaded: win.version = text().trim() }
+    FileView { path: Theme.common("../VERSION"); onLoaded: win.version = text().trim() }
     Timer { interval: 30000; running: win.visible && win.tab === 9; repeat: true; onTriggered: up.reload() }
     Component {
         id: aboutPage

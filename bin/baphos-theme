@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# BaphOS: применить тему оформления к терминалу и шеллу.
+#   baphos-theme <имя>    имя — папка themes/<имя>/ (в оболочке тема меняется в Настройках → Вид, сама)
+# Что делает:
+#   kitty/theme.conf                 -> ../themes/<имя>/kitty.conf   (цвета kitty; открытые окна перечитывают конфиг)
+#   ~/.local/state/baphos/theme      -> <репо>/themes/<имя>          (цвета fish и прочее для новых шеллов)
+set -euo pipefail
+
+REPO="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd -P)"
+H="${HOME:?HOME не задан}"
+NAME="${1:-baphos}"
+
+[[ "$NAME" =~ ^[a-z0-9_-]+$ ]] || { echo "baphos-theme: плохое имя темы: $NAME" >&2; exit 1; }
+THEME="$REPO/themes/$NAME"
+[[ -f "$THEME/theme.json" ]] || { echo "baphos-theme: нет темы $THEME" >&2; exit 1; }
+
+# kitty: theme.conf — симлинк рядом с kitty.conf (kitty.conf делает include theme.conf)
+if [[ -f "$THEME/kitty.conf" ]]; then
+  ln -sfn -- "../themes/$NAME/kitty.conf" "$REPO/kitty/theme.conf"
+else
+  ln -sfn -- "../themes/baphos/kitty.conf" "$REPO/kitty/theme.conf"
+fi
+
+# текущая тема для fish и скриптов
+mkdir -p -- "$H/.local/state/baphos"
+ln -sfn -- "$THEME" "$H/.local/state/baphos/theme"
+
+# открытые окна kitty перечитывают конфиг (SIGUSR1); если kitty не запущен — ничего
+pkill -USR1 -x kitty 2>/dev/null || true
+echo "baphos-theme: $NAME"
