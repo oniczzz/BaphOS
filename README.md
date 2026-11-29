@@ -172,6 +172,10 @@ fonts/        шрифты (OFL, MIT)
 цвета kitty и fish переключает `baphos-theme <имя>` (его зовут Настройки; открытые окна kitty перечитывают конфиг,
 fish — в новых окнах). Стиль Пуска выбирается там же, отдельно от темы («Как у темы» или конкретный стиль).
 
+Темы: **BaphOS** (чёрный и алый, сюжет про вирус культа) и **Westside** (улицы 90-х: пыльный закат, асфальт,
+выцветший зелёный; сюжет BaphOS в ней выключен, свои обои, Пуск и звуки — в работе). Графику темы рисуют те же
+генераторы с именем темы: `python3 art/frames.py westside` (палитра — раздел `art` в `theme.json`).
+
 Новая тема: скопировать `themes/baphos/` в `themes/<имя>/`, поменять `theme.json` (`assets` — папка с графикой
 относительно оболочки, например `themes/<имя>/assets`), добавить строку в `themes/index.json`.
 
@@ -182,5 +186,8 @@ fish — в новых окнах). Стиль Пуска выбирается �
 - шрифты в `fonts/` — SIL OFL 1.1: [Monocraft](https://github.com/IdreesInc/Monocraft) — весь райс
   (интерфейс, терминал, GTK, Qt, SDDM), [Jacquard 24](https://github.com/scfried/soft-type-jacquard) — только
   готический логотип (из [google/fonts](https://github.com/google/fonts));
+- шрифты темы Westside в `fonts/` — SIL OFL 1.1: [PT Mono](https://www.paratype.com/public) (ParaType) — текст,
+  [Oswald](https://github.com/googlefonts/OswaldFont) — заголовки, [Rubik Spray Paint](https://github.com/NaN-xyz/Rubik-Filtered) — пометки
+  (все из [google/fonts](https://github.com/google/fonts), с кириллицей);
 - иконки интерфейса `assets/ui/pixelarticons` — [Pixelarticons](https://github.com/halfmage/pixelarticons), MIT, перекрашены;
 - The Binding of Isaac и Cult of the Lamb — собственность их авторов; BaphOS лишь отсылает к ним своей графикой.

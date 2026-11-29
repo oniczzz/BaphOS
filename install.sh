@@ -46,6 +46,14 @@ python3 art/fastfetch_logo.py fastfetch/logo.txt
 command -v rsvg-convert >/dev/null && python3 art/ui_icons.py   # иконки интерфейса (Pixelarticons, MIT)
 python3 art/frames.py                        # пиксельные рамки (9-slice)
 python3 art/sounds.py                        # звуки (синтез): колокол, шёпот, вход...
+# графика других тем (у темы в theme.json есть раздел "art") -> themes/<имя>/assets
+for t in "$REPO"/themes/*/theme.json; do
+  name="$(basename -- "$(dirname -- "$t")")"
+  grep -q '"art"' "$t" || continue
+  command -v rsvg-convert >/dev/null && python3 art/ui_icons.py "$name"
+  python3 art/frames.py "$name"
+  python3 art/emblem.py "$name"
+done
 
 link assets/icons/BaphOS     "$H/.local/share/icons/BaphOS"
 link fonts                   "$H/.local/share/fonts/BaphOS"     # Monocraft, Jacquard 24 (OFL)

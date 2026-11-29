@@ -254,8 +254,8 @@ PanelWindow {
                 Text { id: bigDate; color: Theme.blood; font.family: Theme.font; font.pixelSize: 24; renderType: Text.NativeRendering }
                 Rectangle { width: 320; height: 4; color: Theme.scarlet }
                 Text { text: (Quickshell.env("USER") ?? "").toUpperCase() + " · " + Story.label("user", "служитель"); color: Theme.bg; font.family: Theme.font; font.pixelSize: 16; renderType: Text.NativeRendering }
-                Text { text: Store.data.story && Store.data.effects ? "ЭТАП ЗАРАЖЕНИЯ " + Store.data.storyStage : "СЮЖЕТ СПИТ"; color: Theme.crimson; font.family: Theme.font; font.pixelSize: 16; renderType: Text.NativeRendering }
-                Text { text: "BaphOS"; color: Theme.scarlet; font.family: Theme.fontGothic; font.pixelSize: 48; renderType: Text.NativeRendering }
+                Text { text: Theme.storyEnabled && Store.data.story && Store.data.effects ? "ЭТАП ЗАРАЖЕНИЯ " + Store.data.storyStage : Theme.s("storyOff", "СЮЖЕТ СПИТ"); color: Theme.crimson; font.family: Theme.font; font.pixelSize: 16; renderType: Text.NativeRendering }
+                Text { text: Theme.title; color: Theme.scarlet; font.family: Theme.fontGothic; font.weight: Theme.fontGothicWeight; font.pixelSize: 48; renderType: Text.NativeRendering }
             }
             Timer {
                 interval: 1000; repeat: true; running: menuWin.shown; triggeredOnStart: true

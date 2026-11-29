@@ -150,7 +150,7 @@ Item {
                 b.height = anim.px * (1 + Math.floor(Math.random() * 4));
                 b.x = Math.floor(Math.random() * anim.width / 3);
                 b.width = anim.width / 3 + Math.random() * anim.width / 2;
-                b.color = ["#ff1a1a", "#000000", "#6b0000"][i % 3];
+                b.color = Theme.glitch[i % Theme.glitch.length];
             }
         }
         Repeater {

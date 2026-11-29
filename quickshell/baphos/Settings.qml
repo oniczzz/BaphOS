@@ -106,9 +106,9 @@ FloatingWindow {
         id: storyPage
         Column {
             spacing: 14
-            SetTitle { text: "Сюжет"; hint: "Вымышленная история: в систему проник вирус культа. Он только рисует — ничего не удаляет, не трогает файлы вне ~/.local/state/baphos и не ходит в сеть." }
-            PixelSwitch { text: "Сюжет включён"; hint: "глитчи, послания культа, ритуалы"; checked: Store.data.story; onToggled: v => Store.data.story = v }
-            PixelText { text: "Этап заражения: " + Store.data.storyStage + " из 5" }
+            SetTitle { text: "Сюжет"; hint: Theme.s("storyHint", "Вымышленная история: в систему проник вирус культа. Он только рисует — ничего не удаляет, не трогает файлы вне ~/.local/state/baphos и не ходит в сеть.") }
+            PixelSwitch { visible: Theme.storyEnabled; text: "Сюжет включён"; hint: "глитчи, послания культа, ритуалы"; checked: Store.data.story; onToggled: v => Store.data.story = v }
+            PixelText { visible: Theme.storyEnabled; text: "Этап заражения: " + Store.data.storyStage + " из 5" }
             PixelButton {
                 id: reset
                 property bool armed: false
@@ -150,7 +150,7 @@ FloatingWindow {
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 4
-                    Text { text: "BaphOS"; color: Theme.scarlet; font.family: Theme.fontGothic; font.pixelSize: 48; renderType: Text.NativeRendering }
+                    Text { text: Theme.title; color: Theme.scarlet; font.family: Theme.fontGothic; font.weight: Theme.fontGothicWeight; font.pixelSize: 48; renderType: Text.NativeRendering }
                     PixelText { text: "версия " + (win.version || "?"); color: Theme.dim }
                     PixelText { text: "niri + Quickshell · пиксель-арт"; color: Theme.dim }
                 }
@@ -170,7 +170,7 @@ FloatingWindow {
                 PixelText { text: win.uptime }
             }
             Rectangle { width: parent.width; height: 2; color: Theme.dried }
-            PixelText { text: "Шрифты: Monocraft (OFL) · логотип — Jacquard 24 (OFL)"; color: Theme.dim; width: parent.width }
+            PixelText { text: Theme.s("fontCredits", "Шрифты: Monocraft (OFL) · логотип — Jacquard 24 (OFL)"); color: Theme.dim; width: parent.width }
             PixelText { text: "Иконки интерфейса: Pixelarticons (MIT). Остальная графика — своя."; color: Theme.dim; width: parent.width }
             PixelText { text: "github.com/oniczzz/BaphOS"; color: Theme.crimson }
         }
@@ -194,7 +194,7 @@ FloatingWindow {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 8
                     Image { source: Theme.asset("sigil/sigil-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: "BaphOS"; color: Theme.scarlet; font.family: Theme.fontGothic; font.pixelSize: 48; renderType: Text.NativeRendering }
+                    Text { text: Theme.title; color: Theme.scarlet; font.family: Theme.fontGothic; font.weight: Theme.fontGothicWeight; font.pixelSize: 48; renderType: Text.NativeRendering }
                 }
                 Item { width: 1; height: 4 }
                 Repeater {

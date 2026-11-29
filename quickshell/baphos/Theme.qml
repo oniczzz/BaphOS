@@ -43,6 +43,15 @@ Singleton {
     readonly property color dried: c("dried", "#3a0000")
     readonly property color text: c("text", "#d8d8d8")
     readonly property color dim: c("dim", "#787070")
+    readonly property color alarm: c("alarm", "#ff1a1a")   // тревога (мигалка)
+    readonly property color info: c("info", "#a00000")     // инфо (синяя мигалка)
+    readonly property color barBg: c("barBg", "#0c0606")        // фон панели задач
+    readonly property color wsBusy: c("wsBusy", "#a8a0a0")      // стол с окнами
+    readonly property color wsIdle: c("wsIdle", "#3a3434")      // пустой стол
+    readonly property color wsEdge: c("wsEdge", "#262020")      // кромка кнопки стола
+    // наборы цветов эффектов: искры/угли и полосы глитча
+    readonly property var embers: cfg.embers || ["#ffd8a0", "#ff5040", "#ff1a1a", "#a00000", "#6b0000", "#3a0000"]
+    readonly property var glitch: cfg.glitch || ["#ff1a1a", "#000000", "#6b0000"]
 
     // объём в стиле Win98: грань кнопки и четыре линии фаски
     readonly property color face: c("face", "#140909")
@@ -58,6 +67,13 @@ Singleton {
     readonly property string fontNum: f("fontNum", "Monocraft")       // часы и цифры
     readonly property string fontGothic: f("fontGothic", "Jacquard 24") // логотип, только латиница: 24 / 48 px
     readonly property string fontMono: f("fontMono", "Monocraft")     // моно
+    readonly property int fontGothicWeight: f("fontGothicWeight", 400)  // жирность логотипа и заголовков
+    readonly property string fontTag: f("fontTag", fontGothic)          // пометки «от руки» (граффити)
+
+    // сюжет BaphOS (вирус культа) — только у тем, где он есть
+    readonly property bool storyEnabled: cfg.story !== false
+    // подписи, которые зависят от темы: s("ключ", "текст BaphOS")
+    function s(key, def) { return (root.cfg.strings && root.cfg.strings[key]) || def }
 
     readonly property int barHeight: 44
     readonly property int border: 2

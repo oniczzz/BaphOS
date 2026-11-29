@@ -2,16 +2,21 @@
 SVG нарисованы по сетке 24x24, поэтому рендер 24 и 48 px остаётся пиксельно чётким.
 Плюс текстура 2x2 «шахматка» для нажатых кнопок в стиле Win98.
 
-Запуск: python3 art/ui_icons.py   (нужен rsvg-convert из librsvg)
+Запуск: python3 art/ui_icons.py [тема]   (нужен rsvg-convert из librsvg; тема — см. art/themeart.py)
 """
 import subprocess
 from pathlib import Path
 
 from PIL import Image
 
-SRC = Path("assets/ui/pixelarticons")
-OUT = Path("assets/ui")
-COLORS = {"scarlet": "#ff1a1a", "bone": "#d8d8d8", "dim": "#787070", "blood": "#6b0000", "black": "#000000"}
+from themeart import art
+
+SRC = Path(__file__).resolve().parent.parent / "assets/ui/pixelarticons"
+# имена цветов — «слоты»: у другой темы scarlet = её главный акцент и т.д.
+_C, _ASSETS = art({"scarlet": "#ff1a1a", "bone": "#d8d8d8", "dim": "#787070", "blood": "#6b0000", "black": "#000000",
+                   "checker1": "#140808", "checker2": "#3a0000"})
+COLORS = {k: _C[k] for k in ("scarlet", "bone", "dim", "blood", "black")}
+OUT = _ASSETS / "ui"
 
 
 CUSTOM = {
@@ -47,6 +52,7 @@ CUSTOM = {
 
 
 def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     n = 0
     for svg in sorted(SRC.glob("*.svg")):
         text = svg.read_text()
@@ -70,9 +76,11 @@ def main():
                 base.resize((size, size), Image.NEAREST).save(OUT / f"{name}-{cname}-{size}.png")
                 n += 1
     # шахматка для нажатой кнопки: тёмно-красный и почти чёрный через пиксель
-    t = Image.new("RGBA", (2, 2), (20, 8, 8, 255))
-    t.putpixel((0, 0), (58, 0, 0, 255))
-    t.putpixel((1, 1), (58, 0, 0, 255))
+    c1 = tuple(int(_C["checker1"][i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    c2 = tuple(int(_C["checker2"][i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    t = Image.new("RGBA", (2, 2), c1)
+    t.putpixel((0, 0), c2)
+    t.putpixel((1, 1), c2)
     t.save(OUT / "checker.png")
     print(f"ui icons: {n} PNG -> {OUT}")
 

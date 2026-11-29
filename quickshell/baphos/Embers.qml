@@ -20,7 +20,7 @@ PanelWindow {
     mask: Region { item: nothing }
     Item { id: nothing; width: 0; height: 0 }
 
-    readonly property var shades: ["#ffd8a0", "#ff5040", "#ff1a1a", "#a00000", "#6b0000", "#3a0000"]
+    readonly property var shades: Theme.embers
 
     Timer {
         interval: 125

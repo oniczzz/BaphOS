@@ -52,7 +52,7 @@ PanelWindow {
         // ── Гримуар ──
         WinPanel {
             width: parent.width
-            title: "Гримуар"
+            title: Theme.s("widgetClock", "Гримуар")
             icon: "moon"
             Column {
                 width: parent.width
@@ -77,7 +77,7 @@ PanelWindow {
         // ── Око системы ──
         WinPanel {
             width: parent.width
-            title: "Око системы"
+            title: Theme.s("widgetSys", "Око системы")
             icon: "eye"
             GridLayout {
                 width: parent.width
@@ -101,7 +101,7 @@ PanelWindow {
             id: music
             visible: w.player !== null
             width: parent.width
-            title: "Литания"
+            title: Theme.s("widgetMusic", "Литания")
             icon: "music"
             Column {
                 width: parent.width

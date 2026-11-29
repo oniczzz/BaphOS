@@ -1,0 +1,97 @@
+{
+    "id": "westside",
+    "title": "Westside",
+    "description": "Улицы 90-х: пыльный закат, асфальт, пейджеры и баллончики",
+    "assets": "themes/westside/assets",
+    "startStyle": "persona",
+    "story": false,
+    "colors": {
+        "bg": "#1A120D",
+        "bgAlt": "#22170F",
+        "coal": "#2B1E16",
+        "scarlet": "#E8892B",
+        "crimson": "#6B8E3A",
+        "blood": "#7A4A22",
+        "dried": "#3A2A1C",
+        "text": "#F2E2C4",
+        "dim": "#9A8670",
+        "alarm": "#C43A2F",
+        "info": "#3A6EA5",
+        "face": "#2B1E16",
+        "faceHover": "#3A2A1C",
+        "bevelHi": "#B06A28",
+        "bevelHiIn": "#5A3E26",
+        "bevelLo": "#0D0906",
+        "bevelLoIn": "#20160F",
+        "barBg": "#22170F",
+        "wsBusy": "#D8C8A8",
+        "wsIdle": "#5A4636",
+        "wsEdge": "#3A2A1C"
+    },
+    "fonts": {
+        "font": "PT Mono",
+        "fontPx": 16,
+        "fontNum": "PT Mono",
+        "fontGothic": "Oswald",
+        "fontGothicWeight": 700,
+        "fontMono": "PT Mono",
+        "fontTag": "Rubik Spray Paint"
+    },
+    "strings": {
+        "widgetClock": "Часы района",
+        "widgetSys": "Под капотом",
+        "widgetMusic": "На районе играет",
+        "storyOff": "РАЙОН СПИТ",
+        "storyHint": "У этой темы будет свой сюжет: вы вернулись в родной район, на пейджер пишут друзья. Он появится позже.",
+        "fontCredits": "Шрифты: PT Mono, Oswald, Rubik Spray Paint (OFL)"
+    },
+    "embers": [
+        "#F2E2C4",
+        "#F2B45A",
+        "#E8892B",
+        "#B06A28",
+        "#7A4A22",
+        "#3A2A1C"
+    ],
+    "glitch": [
+        "#E8892B",
+        "#1A120D",
+        "#6B8E3A"
+    ],
+    "art": {
+        "scarlet": "#E8892B",
+        "bone": "#F2E2C4",
+        "dim": "#9A8670",
+        "blood": "#7A4A22",
+        "black": "#1A120D",
+        "checker1": "#2B1E16",
+        "checker2": "#5A3E26",
+        "k": "#0D0906",
+        "b": "#5A3E26",
+        "c": "#6B8E3A",
+        "s": "#E8892B",
+        "d": "#3A2A1C",
+        "f": "#2B1E16",
+        "n": "#150E0A",
+        "g": "#3A2A1C",
+        "page": "#2B1E16",
+        "page1": "#33241A",
+        "page2": "#3A2A1C",
+        "page3": "#22170F",
+        "spine": "#3A2A1C",
+        "spineHi": "#5A3E26",
+        "spineLo": "#1A120D",
+        "stitch": "#6B8E3A",
+        "stitch2": "#4E6A2A",
+        "ants": "#E8892B",
+        "ants2": "#0D0906",
+        "halftone": "#7A4A22",
+        "h": "#F2E2C4"
+    },
+    "wallpapers": [
+        [
+            "forest",
+            "Лес (временно, до своих обоев)"
+        ]
+    ]
+}

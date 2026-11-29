@@ -21,7 +21,7 @@ PanelWindow {
     screen: modelData
     anchors { bottom: true; left: true; right: true }
     implicitHeight: Theme.barHeight
-    color: "#0c0606"
+    color: Theme.barBg
     WlrLayershell.namespace: "baphos-taskbar"
 
     // фон панели — узорная рамка, видна только её верхняя кромка (алая жилка с «цепью»)
@@ -93,8 +93,8 @@ PanelWindow {
                         Rectangle { x: 8; y: 12; width: 2; height: 2; color: Theme.dim }                         // фитиль
                         Rectangle {                                                                               // воск
                             x: 3; y: 14; width: 12; height: 18
-                            color: ws.lit ? Theme.text : ws.busy ? "#a8a0a0" : "#3a3434"
-                            Rectangle { x: 0; y: 0; width: 3; height: parent.height; color: ws.lit ? Theme.dim : "#262020" }
+                            color: ws.lit ? Theme.text : ws.busy ? Theme.wsBusy : Theme.wsIdle
+                            Rectangle { x: 0; y: 0; width: 3; height: parent.height; color: ws.lit ? Theme.dim : Theme.wsEdge }
                             Text {
                                 anchors.centerIn: parent
                                 anchors.horizontalCenterOffset: 1

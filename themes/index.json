@@ -1,3 +1,10 @@
 [
-    ["baphos", "BaphOS"]
+    [
+        "baphos",
+        "BaphOS"
+    ],
+    [
+        "westside",
+        "Westside"
+    ]
 ]
