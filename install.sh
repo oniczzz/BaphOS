@@ -54,6 +54,7 @@ for t in "$REPO"/themes/*/theme.json; do
   python3 art/frames.py "$name"
   python3 art/emblem.py "$name"
   [[ -f "art/wallpapers_$name.py" ]] && python3 "art/wallpapers_$name.py"   # свои живые обои темы
+  [[ -f "art/sounds_$name.py" ]] && python3 "art/sounds_$name.py"           # свои звуки темы
 done
 
 link assets/icons/BaphOS     "$H/.local/share/icons/BaphOS"
