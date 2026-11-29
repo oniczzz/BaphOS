@@ -1,6 +1,7 @@
 // BaphOS: «живые» обои. Картинка статична, поверх оживают мелкие спрайты по данным генератора
 // (<сцена>-<ШxВ>.json): звёзды мерцают, пламя свечей дрожит, глаза моргают, розетка пульсирует,
-// пролетают мыши и вороны, на «Сигиле» проскакивает глитч. Один таймер на 8 тиков в секунду —
+// пролетают мыши и вороны, на «Сигиле» проскакивает глитч. Westside: качаются пальмы (patches),
+// гаснут окна (blinks), подмигивает фонарь (flicker), проезжают машины (drivers), летит вертолёт. Один таймер на 8 тиков в секунду —
 // как в пиксельных играх; анимации выключены — таймер стоит и пламя замирает на первом кадре.
 import QtQuick
 import Quickshell
@@ -39,6 +40,9 @@ Item {
             }
             flier.step();
             glitch.step();
+            for (let i = 0; i < blinks.count; i++) blinks.itemAt(i)?.step();
+            for (let i = 0; i < flicker.count; i++) flicker.itemAt(i)?.step();
+            for (let i = 0; i < drivers.count; i++) drivers.itemAt(i)?.step();
         }
     }
 
@@ -101,6 +105,78 @@ Item {
             color: "#000000"
             readonly property int phase: anim.tick % 16
             opacity: [0, 0.12, 0.25, 0.38, 0.5, 0.38, 0.25, 0.12][phase < 8 ? phase : 15 - phase] || 0
+        }
+    }
+
+    // ── качающиеся кусочки сцены (кроны пальм): кадр 0 совпадает с картинкой ──
+    Repeater {
+        model: anim.info.patches || []
+        Image {
+            required property var modelData
+            required property int index
+            x: modelData[0]; y: modelData[1]
+            smooth: false
+            readonly property int frame: Math.floor((anim.tick + index * 5) / 7) % modelData[3]
+            source: Theme.asset("wallpapers/anim/" + modelData[2] + "-" + frame + ".png")
+        }
+    }
+
+    // ── окна: изредка гаснут и зажигаются (заплатка цвета тёмного окна) ──
+    Repeater {
+        id: blinks
+        model: anim.info.blinks || []
+        Rectangle {
+            required property var modelData
+            x: modelData[0]; y: modelData[1]
+            width: modelData[2]; height: modelData[3]
+            color: modelData[4]
+            visible: false
+            function step() { if (Math.random() < 1 / 900) visible = !visible; }
+        }
+    }
+
+    // ── фонарь: подмигивает сериями ──
+    Repeater {
+        id: flicker
+        model: anim.info.flicker || []
+        Rectangle {
+            required property var modelData
+            property int ticksOff: 0
+            x: modelData[0]; y: modelData[1]
+            width: modelData[2]; height: modelData[3]
+            color: modelData[4]
+            visible: ticksOff > 0 && ticksOff % 2 === 1
+            function step() { if (ticksOff > 0) ticksOff--; else if (Math.random() < 1 / 160) ticksOff = 3 + 2 * Math.floor(Math.random() * 3); }
+        }
+    }
+
+    // ── машины: по полосе в свою сторону (спрайт смотрит вправо) ──
+    Repeater {
+        id: drivers
+        model: anim.info.drivers ? anim.info.drivers.lanes : []
+        Image {
+            required property var modelData
+            property bool driving: false
+            property string car: ""
+            readonly property int dir: modelData[1]
+            y: modelData[0]
+            visible: driving
+            smooth: false
+            mirror: dir < 0
+            source: car ? Theme.asset("wallpapers/anim/" + car + "-" + (anim.tick % 2) + ".png") : ""
+            function step() {
+                if (!driving) {
+                    if (Math.random() < 1 / 240) {
+                        const list = anim.info.drivers.sprites;
+                        car = list[Math.floor(Math.random() * list.length)];
+                        x = dir > 0 ? -anim.px * 48 : anim.width;
+                        driving = true;
+                    }
+                    return;
+                }
+                x += dir * anim.px * 4;
+                if (x < -width - anim.px * 48 || x > anim.width + anim.px) driving = false;
+            }
         }
     }
 

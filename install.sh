@@ -53,6 +53,7 @@ for t in "$REPO"/themes/*/theme.json; do
   command -v rsvg-convert >/dev/null && python3 art/ui_icons.py "$name"
   python3 art/frames.py "$name"
   python3 art/emblem.py "$name"
+  [[ -f "art/wallpapers_$name.py" ]] && python3 "art/wallpapers_$name.py"   # свои живые обои темы
 done
 
 link assets/icons/BaphOS     "$H/.local/share/icons/BaphOS"
