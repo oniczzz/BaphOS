@@ -52,7 +52,6 @@ Singleton {
             property bool effects: true         // false = «Спокойный режим»: без сюжета, частиц, живых обоев и эффектов окон
             property bool autoGameMode: true    // включать его самому, когда окно во весь экран
             property var favorites: ["kitty", "org.gnome.Nautilus", "helium", "steam", "discord", "org.telegram.desktop"]  // избранное в Пуске
-            property bool streetStory: true     // уличный сюжет (сообщения на пейджер)
         }
     }
 }

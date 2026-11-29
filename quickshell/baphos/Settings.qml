@@ -27,7 +27,6 @@ FloatingWindow {
         ["Питание", "battery-full", powerPage],
         ["Приложения", "terminal", appsPage],
         ["Вид", "sparkles", lookPage],
-        ["Сюжет", "skull", storyPage],
         ["О системе", "eye", aboutPage],
     ]
 
@@ -101,21 +100,6 @@ FloatingWindow {
         }
     }
 
-    // ── Сюжет ──
-    Component {
-        id: storyPage
-        Column {
-            spacing: 14
-            SetTitle { text: "Сюжет"; hint: Theme.s("storyHint", "У этой темы нет сюжета.") }
-            PixelSwitch {
-                visible: !!Theme.cfg.streetStory
-                text: "Сообщения от друзей с района"
-                hint: "на пейджер изредка пишут выдуманные друзья; иногда — полезное задание (за проверяемое — деньги)"
-                checked: Store.data.streetStory; onToggled: v => Store.data.streetStory = v
-            }
-        }
-    }
-
     // ── О системе ──
     property string kernel: ""
     property string cpuName: ""
@@ -129,7 +113,7 @@ FloatingWindow {
         onLoaded: { const s = Math.floor(Number(text().split(" ")[0])); win.uptime = Math.floor(s / 3600) + " ч " + Math.floor(s % 3600 / 60) + " мин"; }
     }
     FileView { path: Theme.common("../VERSION"); onLoaded: win.version = text().trim() }
-    Timer { interval: 30000; running: win.visible && win.tab === 9; repeat: true; onTriggered: up.reload() }
+    Timer { interval: 30000; running: win.visible && win.tab === win.tabs.length - 1; repeat: true; onTriggered: up.reload() }
     Component {
         id: aboutPage
         Column {

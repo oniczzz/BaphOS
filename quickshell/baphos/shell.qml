@@ -127,9 +127,6 @@ ShellRoot {
         BannerOverlay {}
     }
 
-    // уличный сюжет темы (синглтон создаётся здесь; у тем без него — ничего не делает)
-    readonly property bool streetStoryOn: StreetStory.enabled
-
     // Пуск: стиль выбирается отдельно от темы (Theme.startStyle); окна живут оба, открывается нужный
     StartMenu {
         screen: root.startScreen
