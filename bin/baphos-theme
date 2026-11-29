@@ -4,6 +4,13 @@
 # Что делает:
 #   kitty/theme.conf                 -> ../themes/<имя>/kitty.conf   (цвета kitty; открытые окна перечитывают конфиг)
 #   ~/.local/state/baphos/theme      -> <репо>/themes/<имя>          (цвета fish и прочее для новых шеллов)
+#   тема значков и курсор (theme.json → iconTheme, по умолчанию BaphOS):
+#     ~/.local/share/icons/<Имя>      -> themes/<имя>/icons/<Имя>     (если у темы свои значки)
+#     niri/cursor.kdl                  курсор niri (его подключает niri/baphos.kdl)
+#     gsettings icon-theme/cursor-theme, icon_theme в ~/.config/qt6ct/qt6ct.conf
+#     ~/.local/state/baphos/icon-theme  — с ним niri запускает оболочку (значки программ на панели);
+#     если тема значков сменилась, оболочка перезапускается (иначе панель не увидит новые значки).
+#   baphos-theme <имя> --no-restart     — то же, но оболочку не трогать (для install.sh)
 set -euo pipefail
 
 REPO="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd -P)"
@@ -27,4 +34,31 @@ ln -sfn -- "$THEME" "$H/.local/state/baphos/theme"
 
 # открытые окна kitty перечитывают конфиг (SIGUSR1); если kitty не запущен — ничего
 pkill -USR1 -x kitty 2>/dev/null || true
+
+# ── значки и курсор ──
+ICONS="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("iconTheme") or "BaphOS")' "$THEME/theme.json" 2>/dev/null || echo BaphOS)"
+[[ "$ICONS" =~ ^[A-Za-z0-9_-]+$ ]] || ICONS=BaphOS
+if [[ -d "$THEME/icons/$ICONS" ]]; then
+  mkdir -p -- "$H/.local/share/icons"
+  ln -sfn -- "$THEME/icons/$ICONS" "$H/.local/share/icons/$ICONS"
+fi
+printf '// Курсор темы (пишет bin/baphos-theme; подключается из niri/baphos.kdl)
+cursor {
+    xcursor-theme "%s"
+    xcursor-size 16
+}
+' "$ICONS" >"$REPO/niri/cursor.kdl"
+OLD_ICONS="$(cat -- "$H/.local/state/baphos/icon-theme" 2>/dev/null || echo BaphOS)"
+printf '%s\n' "$ICONS" >"$H/.local/state/baphos/icon-theme"
+if command -v gsettings >/dev/null 2>&1; then
+  gsettings set org.gnome.desktop.interface icon-theme "$ICONS" 2>/dev/null || true
+  gsettings set org.gnome.desktop.interface cursor-theme "$ICONS" 2>/dev/null || true
+fi
+QT="$H/.config/qt6ct/qt6ct.conf"
+[[ -f "$QT" && ! -L "$QT" ]] && sed -i "s/^icon_theme=.*/icon_theme=$ICONS/" "$QT"
+
+# оболочка: значки программ берутся из QS_ICON_THEME при запуске — перезапустить, если тема значков другая
+if [[ "${2:-}" != --no-restart && "$OLD_ICONS" != "$ICONS" ]] && command -v qs >/dev/null 2>&1; then
+  ( sleep 0.4; qs kill -c baphos >/dev/null 2>&1; sleep 0.3; QS_ICON_THEME="$ICONS" setsid qs -c baphos -d >/dev/null 2>&1 ) &
+fi
 echo "baphos-theme: $NAME"

@@ -3,6 +3,7 @@
     "title": "Westside",
     "description": "Улицы 90-х: пыльный закат, асфальт, пейджеры и баллончики",
     "assets": "themes/westside/assets",
+    "iconTheme": "Westside",
     "startStyle": "phone",
     "story": false,
     "styles": {

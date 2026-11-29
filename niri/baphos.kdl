@@ -273,7 +273,8 @@ layout {
 // See the binds section below for more spawn examples.
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "qs" "-c" "baphos"
+// оболочка; тема значков программ на панели — как у темы оформления (её пишет bin/baphos-theme)
+spawn-at-startup "sh" "-c" "QS_ICON_THEME=\"$(cat ~/.local/state/baphos/icon-theme 2>/dev/null || echo BaphOS)\" exec qs -c baphos"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -695,10 +696,8 @@ binds {
     Mod+Shift+P { power-off-monitors; }
 }
 
-cursor {
-    xcursor-theme "BaphOS"
-    xcursor-size 16
-}
+// курсор — по теме оформления: cursor.kdl пишет bin/baphos-theme (BaphOS или Westside)
+include "cursor.kdl"
 
 // эффекты окон: fx.kdl — ссылка на fx-on.kdl или fx-off.kdl («Спокойный режим» в Алтаре)
 include "fx.kdl"

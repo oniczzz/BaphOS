@@ -51,6 +51,8 @@ for t in "$REPO"/themes/*/theme.json; do
   name="$(basename -- "$(dirname -- "$t")")"
   grep -q '"art"' "$t" || continue
   command -v rsvg-convert >/dev/null && python3 art/ui_icons.py "$name"
+  [[ -f "art/ui_icons_$name.py" ]] && python3 "art/ui_icons_$name.py"     # свои иконки интерфейса темы
+  [[ -f "art/icons_$name.py" ]] && python3 "art/icons_$name.py"           # своя тема значков и курсор
   python3 art/frames.py "$name"
   python3 art/emblem.py "$name"
   [[ -f "art/wallpapers_$name.py" ]] && python3 "art/wallpapers_$name.py"   # свои живые обои темы
@@ -70,7 +72,7 @@ link bin/baphos-theme         "$H/.local/bin/baphos-theme"         # тема о
 link kitty                   "$H/.config/kitty"                  # терминал по умолчанию
 # тема оформления (Store: ~/.local/state/baphos/settings.json → theme; по умолчанию baphos)
 THEME_NAME="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("theme") or "baphos")' "$H/.local/state/baphos/settings.json" 2>/dev/null || echo baphos)"
-"$REPO/bin/baphos-theme" "$THEME_NAME" || "$REPO/bin/baphos-theme" baphos
+"$REPO/bin/baphos-theme" "$THEME_NAME" --no-restart || "$REPO/bin/baphos-theme" baphos --no-restart
 # терминал по умолчанию для xdg-terminal-exec (Nautilus «Открыть в терминале» и т.п.)
 printf 'kitty.desktop\n' >"$H/.config/xdg-terminals.list"
 link foot/foot.ini            "$H/.config/foot/foot.ini"          # запасной терминал

@@ -1,6 +1,7 @@
 """Пиксельный курсор BaphOS: чёрная заливка, алая обводка 1 px. Базовый размер 16 px (+ x2, x3).
 
-Запуск: python3 art/cursor.py <папка темы курсора>   (нужен xcursorgen из xorg-xcursorgen)
+Запуск: python3 art/cursor.py <папка темы курсора> [заливка обводка]   (нужен xcursorgen из xorg-xcursorgen)
+        цвета — для других тем, например: python3 art/cursor.py themes/westside/icons/Westside "#E8892B" "#0D0906"
 Внутри получится <папка>/index.theme и <папка>/cursors/*.
 """
 import subprocess
@@ -31,12 +32,15 @@ def shape(draw_fn):
     return m
 
 
+FILL, EDGE = BLACK, SCARLET          # BaphOS: чёрная заливка, алая обводка; у темы — свои (аргументы)
+
+
 def render(mask, inner_mask=None):
-    """Маска фигуры → RGBA: внутри чёрное, по краю алая обводка в 1 px."""
+    """Маска фигуры → RGBA: внутри FILL, по краю обводка EDGE в 1 px."""
     outer = mask.filter(ImageFilter.MaxFilter(3))
     img = Image.new("RGBA", (N, N), CLEAR)
-    img.paste(Image.new("RGBA", (N, N), SCARLET), (0, 0), outer)
-    img.paste(Image.new("RGBA", (N, N), BLACK), (0, 0), mask)
+    img.paste(Image.new("RGBA", (N, N), EDGE), (0, 0), outer)
+    img.paste(Image.new("RGBA", (N, N), FILL), (0, 0), mask)
     return img
 
 
@@ -193,10 +197,14 @@ def main(out):
                 if link.is_symlink() or link.exists():
                     link.unlink()
                 link.symlink_to(names[0])
-            # превью для README
-            prev = Path("assets/previews"); prev.mkdir(parents=True, exist_ok=True); scale(base, 4).save(prev / f"cursor-{names[0]}.png")
+            # превью для README (только для BaphOS)
+            if FILL == BLACK and EDGE == SCARLET:
+                prev = Path("assets/previews"); prev.mkdir(parents=True, exist_ok=True); scale(base, 4).save(prev / f"cursor-{names[0]}.png")
     print(f"cursor: {len(cursors())} курсоров -> {cdir}")
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 3:
+        hx = lambda h: tuple(int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+        FILL, EDGE = hx(sys.argv[2]), hx(sys.argv[3])
     main(sys.argv[1] if len(sys.argv) > 1 else "assets/icons/BaphOS")

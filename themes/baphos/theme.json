@@ -3,6 +3,7 @@
     "title": "BaphOS",
     "description": "Пиксель-арт, чёрный и алый, вымышленный вирус культа",
     "assets": "assets",
+    "iconTheme": "BaphOS",
     "startStyle": "persona",
     "colors": {
         "bg": "#000000",
@@ -29,10 +30,25 @@
         "fontMono": "Monocraft"
     },
     "wallpapers": [
-        ["crimson-moon", "Багровая луна"],
-        ["ritual", "Ритуал"],
-        ["forest", "Лес"],
-        ["cathedral", "Собор"],
-        ["sigil", "Сигил"]
+        [
+            "crimson-moon",
+            "Багровая луна"
+        ],
+        [
+            "ritual",
+            "Ритуал"
+        ],
+        [
+            "forest",
+            "Лес"
+        ],
+        [
+            "cathedral",
+            "Собор"
+        ],
+        [
+            "sigil",
+            "Сигил"
+        ]
     ]
 }
