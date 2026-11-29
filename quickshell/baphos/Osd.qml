@@ -97,15 +97,8 @@ PanelWindow {
                     }
                 }
             }
-            // свеча: пламя дрожит, пока попап виден
-            Item {
-                width: 12; height: 40
-                anchors.verticalCenter: parent.verticalCenter
-                Image { source: Theme.asset("wallpapers/anim/flame-" + (osd.tick % 4) + ".png"); smooth: false }
-                Rectangle { x: 4; y: 12; width: 4; height: 2; color: Theme.dim }
-                Rectangle { x: 2; y: 14; width: 8; height: 26; color: Theme.text }
-                Rectangle { x: 2; y: 14; width: 2; height: 26; color: Theme.dim }
-            }
+            // фонарь: плафон иногда мигает, пока попап виден
+            StreetLamp { tick: osd.tick; height: 40; anchors.verticalCenter: parent.verticalCenter }
         }
     }
 }

@@ -1,5 +1,5 @@
 // панель задач снизу в стиле Win98 (чёрно-красная).
-//   [Пуск] [окно] [окно] ...      [трей] [♫ плеер] [CPU/RAM] [RU звук батарея] [свеча 21:45]
+//   [Пуск] [окно] [окно] ...      [трей] [♫ плеер] [CPU/RAM] [RU звук батарея] [фонарь 21:45]
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -59,7 +59,8 @@ PanelWindow {
             }
         }
 
-        // ── рабочие столы этого монитора: свечи. Активный горит, с окнами — тлеет, пустой погас ──
+        // ── рабочие столы этого монитора: домики квартала. Активный — горят оба окна и крыша,
+        //    с окнами — светится одно окошко, пустой — тёмный ──
         Bevel {
             id: wsWell
             kind: "well"
@@ -81,26 +82,30 @@ PanelWindow {
                         required property int index
                         readonly property bool lit: modelData.is_active
                         readonly property bool busy: modelData.active_window_id !== null && modelData.active_window_id !== undefined
-                        width: 18; height: 32
-                        // пламя (горит) или искра на фитиле (тлеет)
-                        Image {
-                            visible: ws.lit
-                            x: 3; y: 0
-                            source: Theme.asset("wallpapers/anim/flame-" + ((wsWell.tick + ws.index) % 4) + ".png")
-                            smooth: false
-                        }
-                        Rectangle { visible: !ws.lit && ws.busy; x: 7; y: 8; width: 4; height: 4; color: (wsWell.tick + ws.index * 3) % 8 < 5 ? Theme.scarlet : Theme.crimson }
-                        Rectangle { x: 8; y: 12; width: 2; height: 2; color: Theme.dim }                         // фитиль
-                        Rectangle {                                                                               // воск
-                            x: 3; y: 14; width: 12; height: 18
+                        width: 20; height: 32
+                        readonly property color roof: ws.lit ? Theme.scarlet : ws.busy ? Theme.blood : Theme.wsEdge
+                        readonly property color lightOn: "#F2D08A"
+                        // в занятом доме окошко иногда гаснет на миг — там кто-то ходит
+                        readonly property bool blink: (wsWell.tick + ws.index * 11) % 40 === 0
+                        // крыша ступенями
+                        Rectangle { x: 8; y: 8; width: 4; height: 2; color: ws.roof }
+                        Rectangle { x: 5; y: 10; width: 10; height: 2; color: ws.roof }
+                        Rectangle { x: 2; y: 12; width: 16; height: 2; color: ws.roof }
+                        // стены
+                        Rectangle {
+                            x: 3; y: 14; width: 14; height: 18
                             color: ws.lit ? Theme.text : ws.busy ? Theme.wsBusy : Theme.wsIdle
-                            Rectangle { x: 0; y: 0; width: 3; height: parent.height; color: ws.lit ? Theme.dim : Theme.wsEdge }
+                            Rectangle { x: parent.width - 3; y: 0; width: 3; height: parent.height; color: ws.lit ? Theme.dim : Theme.wsEdge }   // тень
+                            // окна
+                            Rectangle { x: 2; y: 2; width: 4; height: 4; color: ws.lit || (ws.busy && !ws.blink) ? ws.lightOn : Theme.bg }
+                            Rectangle { x: 7; y: 2; width: 4; height: 4; color: ws.lit ? ws.lightOn : Theme.bg }
                             Text {
-                                anchors.centerIn: parent
-                                anchors.horizontalCenterOffset: 1
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                anchors.horizontalCenterOffset: -1
+                                y: 6
                                 text: ws.modelData.idx
                                 color: ws.lit ? Theme.blood : Theme.bg
-                                font.family: Theme.font; font.pixelSize: 12; font.bold: true
+                                font.family: Theme.font; font.pixelSize: 11; font.bold: true
                                 renderType: Text.NativeRendering
                             }
                         }
@@ -333,7 +338,7 @@ PanelWindow {
             }
         }
 
-        // ── часы со свечой (клик — Бумбокс) ──
+        // ── часы с фонарём (клик — Бумбокс) ──
         PixelButton {
             id: clockBtn
             property int tick: 0
@@ -356,14 +361,7 @@ PanelWindow {
                 anchors.centerIn: parent
                 anchors.verticalCenterOffset: clockBtn.down ? 1 : 0
                 spacing: 6
-                Item {
-                    width: 12; height: 30
-                    anchors.verticalCenter: parent.verticalCenter
-                    Image { source: Theme.asset("wallpapers/anim/flame-" + (clockBtn.tick % 4) + ".png"); smooth: false; y: 0 }
-                    Rectangle { x: 4; y: 12; width: 4; height: 2; color: Theme.dim }
-                    Rectangle { x: 2; y: 14; width: 8; height: 16; color: Theme.text }
-                    Rectangle { x: 2; y: 14; width: 2; height: 16; color: Theme.dim }
-                }
+                StreetLamp { tick: clockBtn.tick; height: 30; anchors.verticalCenter: parent.verticalCenter }
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 0
