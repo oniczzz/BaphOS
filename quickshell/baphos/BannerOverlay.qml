@@ -55,6 +55,18 @@ PanelWindow {
                 font.family: Theme.fontGothic; font.weight: Font.Bold; font.pixelSize: 96; font.letterSpacing: 2
             }
         }
+        // подстрочник: деньги за сессию
+        Item {
+            visible: Banner.sub !== ""
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: parent.height * 0.38 + 90
+            width: subLabel.implicitWidth; height: subLabel.implicitHeight
+            Repeater {
+                model: [[-3, 0], [3, 0], [0, -3], [0, 3]]
+                Text { required property var modelData; x: modelData[0]; y: modelData[1]; text: subLabel.text; font: subLabel.font; color: Theme.bevelLo }
+            }
+            Text { id: subLabel; text: Banner.sub; color: Theme.text; font.family: Theme.fontGothic; font.weight: Font.Bold; font.pixelSize: 40 }
+        }
     }
 
     // ── souls: чёрная полоса, надпись медленно наплывает ──

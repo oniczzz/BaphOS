@@ -257,9 +257,19 @@ PanelWindow {
             }
         }
 
-        // ── «Око»: мини-шкалы CPU и RAM ──
+        // ── HUD темы (звёзды, деньги, полоски) — только если в theme.json есть "hud" ──
+        Loader {
+            active: !!Theme.cfg.hud
+            visible: active
+            Layout.fillHeight: true
+            Layout.preferredWidth: item ? item.implicitWidth : 0
+            sourceComponent: HudBar {}
+        }
+
+        // ── «Око»: мини-шкалы CPU и RAM (у темы с HUD — не нужно) ──
         Bevel {
             kind: "well"
+            visible: !Theme.cfg.hud
             Layout.fillHeight: true
             Layout.preferredWidth: 34
             Row {

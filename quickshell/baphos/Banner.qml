@@ -10,6 +10,7 @@ import Quickshell
 Singleton {
     id: root
     property string text: ""
+    property string sub: ""              // строка под надписью (mission: «заработано за сессию»)
     property color color: Theme.scarlet
     property int seq: 0                 // растёт с каждым показом — оверлеи перезапускают анимацию
     property var after: null
@@ -18,7 +19,9 @@ Singleton {
     function enabled() { return Store.data.banners !== false; }
     function show(t, c) {
         if (!enabled()) return;
-        root.text = t; root.color = c || Theme.scarlet; root.seq++;
+        root.text = t; root.color = c || Theme.scarlet;
+        root.sub = Theme.cfg.hud && Theme.style("banner", "souls") === "mission" ? "ЗАРАБОТАНО: $" + Hud.session : "";
+        root.seq++;
         Sfx.play("slam", 300, 0.7);
     }
     readonly property var leaving: ({
