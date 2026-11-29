@@ -109,6 +109,12 @@ FloatingWindow {
             SetTitle { text: "Сюжет"; hint: Theme.s("storyHint", "Вымышленная история: в систему проник вирус культа. Он только рисует — ничего не удаляет, не трогает файлы вне ~/.local/state/baphos и не ходит в сеть.") }
             PixelSwitch { visible: Theme.storyEnabled; text: "Сюжет включён"; hint: "глитчи, послания культа, ритуалы"; checked: Store.data.story; onToggled: v => Store.data.story = v }
             PixelText { visible: Theme.storyEnabled; text: "Этап заражения: " + Store.data.storyStage + " из 5" }
+            PixelSwitch {
+                visible: !!Theme.cfg.streetStory
+                text: "Сообщения от друзей с района"
+                hint: "на пейджер изредка пишут выдуманные друзья; иногда — полезное задание (за проверяемое — деньги)"
+                checked: Store.data.streetStory; onToggled: v => Store.data.streetStory = v
+            }
             PixelButton {
                 id: reset
                 property bool armed: false

@@ -62,6 +62,7 @@ Singleton {
             property bool autoGameMode: true    // включать его самому, когда окно во весь экран
             property var favorites: ["kitty", "org.gnome.Nautilus", "helium", "steam", "discord", "org.telegram.desktop"]  // избранное в Пуске
             property bool story: true           // сюжет (вирус культа) — только визуальный
+            property bool streetStory: true     // уличный сюжет темы Westside (сообщения на пейджер)
             property int storyStage: 0          // этап заражения
             property var storySeen: []          // какие события сюжета уже были
             property int storyMinutes: 0        // минуты сюжета всего
