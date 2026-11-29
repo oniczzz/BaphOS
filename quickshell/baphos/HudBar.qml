@@ -52,7 +52,7 @@ Item {
                     model: 5
                     Image {
                         required property int index
-                        source: Theme.asset("sigil/sigil-16.png")
+                        source: Theme.asset("emblem/emblem-16.png")
                         width: 16; height: 16; smooth: false
                         // звёзды справа налево, как на HUD
                         opacity: (4 - index) < Hud.stars ? 1 : 0.22

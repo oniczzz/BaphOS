@@ -1,7 +1,7 @@
-"""Иконки интерфейса темы Westside — свой набор, не Pixelarticons. Сетка 16x16, x1.5 и x3 (24 / 48 px),
+"""Иконки интерфейса темы Westside — свой набор. Сетка 16x16, x1.5 и x3 (24 / 48 px),
 без сглаживания. Стиль улиц 90-х: толстая тёмная обводка (ставится автоматически), объём из трёх тонов
-(a — основной цвет, h — блик, d — тень). Имена файлов — те же «слоты», что у BaphOS
-(<имя>-<цвет>-<размер>.png), смысл у некоторых свой: skull = пейджер (сюжет), sparkles = пальма (обои),
+(a — основной цвет, h — блик, d — тень). Имена файлов — «слоты», которые зовёт оболочка
+(<имя>-<цвет>-<размер>.png); у некоторых имя историческое: skull = пейджер (сюжет), sparkles = пальма (обои),
 fire = бочка с огнём, candle = баллончик.
 
 Цвета слотов (scarlet, bone, dim, blood, black) берутся из раздела "art" в themes/westside/theme.json.
@@ -567,6 +567,11 @@ def main():
             img.resize((24, 24), Image.NEAREST).save(OUT / f"{name}-{cname}-24.png")
             img.resize((48, 48), Image.NEAREST).save(OUT / f"{name}-{cname}-48.png")
             n += 2
+    # шахматка для нажатой кнопки (Bevel)
+    t = Image.new("RGBA", (2, 2), rgb(cfg.get("checker1", "#2B1E16")) + (255,))
+    t.putpixel((0, 0), rgb(cfg.get("checker2", "#5A3E26")) + (255,))
+    t.putpixel((1, 1), rgb(cfg.get("checker2", "#5A3E26")) + (255,))
+    t.save(OUT / "checker.png")
     # лист для просмотра
     sheet = Image.new("RGBA", (len(ICONS) * 52 + 4, 56), rgb("#2B1E16") + (255,))
     for i, rows in enumerate(ICONS.values()):

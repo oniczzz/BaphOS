@@ -1,4 +1,4 @@
-// BaphOS: сервер уведомлений. Всплывают как диалог из пиксельной RPG — внизу по центру, над панелью:
+// сервер уведомлений. Всплывают как диалог из пиксельной RPG — внизу по центру, над панелью:
 //   слева портрет (иконка приложения), сверху табличка с именем, текст печатается по букве с блипом,
 //   в конце мигает ▼. Уведомления идут очередью, по одному; справа снизу — сколько ещё ждут.
 //   Клик: пока печатает — допечатать сразу; потом — действие по умолчанию и следующее.
@@ -37,7 +37,7 @@ Scope {
         id: win
         screen: root.screen
         visible: root.cur !== null
-        readonly property bool pager: Theme.style("notify", "rpg") === "pager"
+        readonly property bool pager: Theme.style("notify", "pager") === "pager"
         anchors { bottom: true; right: win.pager }
         margins { bottom: Theme.barHeight + 14; right: win.pager ? 24 : 0 }
         implicitWidth: win.pager ? 480 : Math.min(860, (root.screen?.width ?? 1366) - 120)
@@ -232,7 +232,7 @@ Scope {
                     smooth: false; mipmap: false
                     sourceSize: Qt.size(48, 48)          // маленькая иконка, растянутая крупными пикселями
                     source: !root.cur ? "" : (root.cur.image || (root.cur.appIcon ? Quickshell.iconPath(root.cur.appIcon, true) : "")
-                            || Quickshell.iconPath((root.cur.appName || "").toLowerCase(), true) || Theme.asset("sigil/sigil-64.png"))
+                            || Quickshell.iconPath((root.cur.appName || "").toLowerCase(), true) || Theme.asset("emblem/emblem-64.png"))
                 }
             }
 

@@ -1,10 +1,10 @@
-"""Пиксельные рамки BaphOS (9-slice для BorderImage): рисуются по сетке, увеличены x2.
+"""Пиксельные рамки темы (9-slice для BorderImage): рисуются по сетке, увеличены x2.
 
-  frame-panel.png        узорная рамка панелей: рог-шип в углу, контур, кровь, алая жилка, «цепь» по краю
+  frame-panel.png        рамка панелей: заклёпка в углу, контур, тёмный кант, акцентная жилка, «цепь» по краю
   frame-btn*.png         кнопка со срезанными углами: обычная / наведение / нажата
   frame-well.png         вдавленное поле (поиск, список, трей)
 
-Запуск: python3 art/frames.py [тема]   -> assets/ui/ (или themes/<тема>/assets/ui, см. art/themeart.py)
+Запуск: python3 art/frames.py [тема]   -> themes/<тема>/assets/ui (по умолчанию westside, см. art/themeart.py)
 """
 from pathlib import Path
 
@@ -60,7 +60,7 @@ def nine(corner, edge_top, center, period=None):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    # панель: рог в углу, контур, кровь, алая жилка, засохшая, заливка; по краю «цепь» с периодом 4
+    # панель: заклёпка в углу, контур, кант, жилка, тень, заливка; по краю «цепь» с периодом 4
     panel, b1 = nine([
         "s.......",
         ".skkkkkk",
@@ -82,7 +82,7 @@ def main():
     ]:
         img, b2 = nine(corner, edge, fill)
         img.save(OUT / f"{name}.png")
-    # страница гримуара: тёмный «пергамент» с редкими пятнами (плитка 32x32, x2)
+    # «бумага» для виджетов: тёмный фон с редкими пятнами (плитка 32x32, x2)
     import random
     rnd = random.Random("baphos-page")
     page = Image.new("RGBA", (32, 32), rgba(_A["page"]))

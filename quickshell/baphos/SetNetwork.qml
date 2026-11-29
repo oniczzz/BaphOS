@@ -83,7 +83,7 @@ Column {
                 id: pass
                 anchors { fill: parent; leftMargin: 6 }
                 verticalAlignment: TextInput.AlignVCenter
-                echoMode: TextInput.Password; passwordCharacter: "†"
+                echoMode: TextInput.Password; passwordCharacter: "★"
                 color: Theme.scarlet; font.family: Theme.font; font.pixelSize: Theme.fontPx
                 onAccepted: {
                     page.status = "Подключаюсь к " + page.asking + "...";

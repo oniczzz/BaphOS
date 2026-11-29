@@ -1,5 +1,5 @@
-// BaphOS: виджеты на рабочем столе (слой Bottom — под окнами): «Гримуар» (часы, луна, полночь),
-// «Око системы» (CPU, память, температура), «Литания» (музыка через MPRIS). На самом большом экране.
+// Виджеты на рабочем столе (слой Bottom — под окнами): «Часы» (время, луна, отсчёт до полуночи),
+// «Система» (CPU, память, температура), «Музыка» (MPRIS). На самом большом экране.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -32,7 +32,6 @@ PanelWindow {
         "полнолуние", "убывающая луна", "последняя четверть", "убывающий серп"][Math.floor(((moonAge / 29.530588853) * 8 + 0.5)) % 8]
 
     readonly property string midnight: {
-        if (now.getHours() === 3) return "Час бесов";
         const left = (24 * 60) - (now.getHours() * 60 + now.getMinutes());
         return "до полуночи " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
     }
@@ -49,10 +48,10 @@ PanelWindow {
         width: parent.width
         spacing: 10
 
-        // ── Гримуар ──
+        // ── Часы ──
         WinPanel {
             width: parent.width
-            title: Theme.s("widgetClock", "Гримуар")
+            title: Theme.s("widgetClock", "Часы")
             icon: "moon"
             Column {
                 width: parent.width
@@ -74,10 +73,10 @@ PanelWindow {
             }
         }
 
-        // ── Око системы ──
+        // ── Система ──
         WinPanel {
             width: parent.width
-            title: Theme.s("widgetSys", "Око системы")
+            title: Theme.s("widgetSys", "Система")
             icon: "eye"
             GridLayout {
                 width: parent.width
@@ -96,12 +95,12 @@ PanelWindow {
             }
         }
 
-        // ── Литания (музыка) ──
+        // ── Музыка ──
         WinPanel {
             id: music
             visible: w.player !== null
             width: parent.width
-            title: Theme.s("widgetMusic", "Литания")
+            title: Theme.s("widgetMusic", "Музыка")
             icon: "music"
             Column {
                 width: parent.width

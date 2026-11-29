@@ -1,4 +1,4 @@
-// BaphOS: события niri (раскладка клавиатуры) из `niri msg --json event-stream` — без опроса.
+// события niri (раскладка клавиатуры) из `niri msg --json event-stream` — без опроса.
 pragma Singleton
 import QtQuick
 import Quickshell

@@ -26,7 +26,7 @@ PanelWindow {
     // проявление 0..0.15, держится, гаснет 0.75..1
     readonly property real fade: t < 0.15 ? t / 0.15 : t > 0.75 ? (1 - t) / 0.25 : 1
 
-    readonly property bool mission: Theme.style("banner", "souls") === "mission"
+    readonly property bool mission: Theme.style("banner", "mission") === "mission"
 
     // ── mission: крупная надпись с толстой чёрной обводкой, выпрыгивает и чуть подрастает ──
     Item {

@@ -1,7 +1,7 @@
-// BaphOS: Пуск в духе меню Persona 5 — своя графика, своя палитра.
-//   Алая полоса с полутоном влетает наискось; слева пункты на косых лентах лесенкой; выбранный —
-//   рваная алая клякса, белая лента, чёрный текст, лёгкая дрожь; справа косая «карточка статуса».
-//   «ПРИЗВАТЬ» — поиск и все программы (можно сразу печатать), «ПОКИНУТЬ» — питание с подтверждением.
+// Пуск в стиле «Persona» (стиль Пуска persona) — своя графика, палитра темы.
+//   Полоса акцентного цвета с полутоном влетает наискось; слева пункты на косых лентах лесенкой; выбранный —
+//   рваная клякса, светлая лента, тёмный текст, лёгкая дрожь; справа косая «карточка статуса».
+//   «ПРОГРАММЫ» — поиск и все программы (можно сразу печатать), «ВЫХОД» — питание с подтверждением.
 //   Клавиши: ↑/↓, Enter, Esc (назад/закрыть). Мышь: наведение выбирает, клик — действие.
 import QtQuick
 import QtQuick.Shapes
@@ -80,14 +80,14 @@ PanelWindow {
 
     // ── пункты страниц ──
     readonly property var mainItems: [
-        { label: Story.label("start", "ПРИЗВАТЬ").toUpperCase(), hint: "все программы и поиск", act: () => { menuWin.page = "apps"; menuWin.sel = 0; search.forceActiveFocus(); } },
+        { label: "ПРОГРАММЫ", hint: "все программы и поиск", act: () => { menuWin.page = "apps"; menuWin.sel = 0; search.forceActiveFocus(); } },
         { label: "ТЕРМИНАЛ", hint: "kitty", act: () => menuWin.launch(menuWin.app("kitty")) },
         { label: "БРАУЗЕР", hint: "Helium", act: () => menuWin.launch(menuWin.app("helium")) },
         { label: "ФАЙЛЫ", hint: "Nautilus", act: () => menuWin.launch(menuWin.app("org.gnome.Nautilus")) },
         { label: "ИГРЫ", hint: "Steam", act: () => menuWin.launch(menuWin.app("steam")) },
-        { label: "НАСТРОЙКИ", hint: "BaphOS", act: () => menuWin.settingsRequested() },
+        { label: "НАСТРОЙКИ", hint: Theme.title, act: () => menuWin.settingsRequested() },
         { label: "ЗАМОК", hint: "заблокировать экран", act: () => { menuWin.closeRequested(); menuWin.lockRequested(); } },
-        { label: Story.label("logout", "ПОКИНУТЬ").toUpperCase(), hint: "выход, перезагрузка, выключение", act: () => { menuWin.page = "power"; menuWin.sel = 0; } },
+        { label: "ВЫХОД", hint: "выход, перезагрузка, выключение", act: () => { menuWin.page = "power"; menuWin.sel = 0; } },
     ]
     property int armed: -1
     readonly property var powerItems: [
@@ -118,16 +118,16 @@ PanelWindow {
         MouseArea { anchors.fill: parent; onClicked: menuWin.closeRequested() }
         Rectangle { anchors.fill: parent; color: "#000000"; opacity: 0.72 }
 
-        // огромный бледный сигил
+        // крупная бледная эмблема темы
         Image {
-            source: Theme.asset("sigil/sigil-128.png")
+            source: Theme.asset("emblem/emblem-128.png")
             width: 768; height: 768; smooth: false
             x: parent.width * 0.42; y: parent.height * 0.08
             opacity: 0.06
             rotation: -12
         }
 
-        // алая полоса наискось, влетает слева
+        // полоса наискось, влетает слева
         Item {
             id: band
             width: parent.width * 1.4; height: 300
@@ -253,8 +253,7 @@ PanelWindow {
                 Text { id: bigClock; color: Theme.bg; font.family: Theme.font; font.pixelSize: 48; font.bold: true; renderType: Text.NativeRendering }
                 Text { id: bigDate; color: Theme.blood; font.family: Theme.font; font.pixelSize: 24; renderType: Text.NativeRendering }
                 Rectangle { width: 320; height: 4; color: Theme.scarlet }
-                Text { text: (Quickshell.env("USER") ?? "").toUpperCase() + " · " + Story.label("user", "служитель"); color: Theme.bg; font.family: Theme.font; font.pixelSize: 16; renderType: Text.NativeRendering }
-                Text { text: Theme.storyEnabled && Store.data.story && Store.data.effects ? "ЭТАП ЗАРАЖЕНИЯ " + Store.data.storyStage : Theme.s("storyOff", "СЮЖЕТ СПИТ"); color: Theme.crimson; font.family: Theme.font; font.pixelSize: 16; renderType: Text.NativeRendering }
+                Text { text: (Quickshell.env("USER") ?? "").toUpperCase(); color: Theme.bg; font.family: Theme.font; font.pixelSize: 16; renderType: Text.NativeRendering }
                 Text { text: Theme.title; color: Theme.scarlet; font.family: Theme.fontGothic; font.weight: Theme.fontGothicWeight; font.pixelSize: 48; renderType: Text.NativeRendering }
             }
             Timer {
@@ -263,7 +262,7 @@ PanelWindow {
             }
         }
 
-        // ── ПРИЗВАТЬ: поиск и все программы ──
+        // ── ПРОГРАММЫ: поиск и все программы ──
         Item {
             id: appsPage
             visible: menuWin.page === "apps"
@@ -294,7 +293,7 @@ PanelWindow {
                 Keys.onUpPressed: list.decrementCurrentIndex()
                 Keys.onReturnPressed: menuWin.launch(menuWin.apps[list.currentIndex])
                 Keys.onEnterPressed: menuWin.launch(menuWin.apps[list.currentIndex])
-                Text { visible: !search.text; text: "ЧТО ПРИЗВАТЬ?   ?сеть   >команда"; color: Theme.dim; font.family: Theme.font; font.pixelSize: 24; anchors.verticalCenter: parent.verticalCenter }
+                Text { visible: !search.text; text: "ЧТО ЗАПУСТИТЬ?   ?сеть   >команда"; color: Theme.dim; font.family: Theme.font; font.pixelSize: 24; anchors.verticalCenter: parent.verticalCenter }
             }
             ListView {
                 id: list
@@ -350,7 +349,7 @@ PanelWindow {
         // подсказка снизу
         Text {
             anchors { left: parent.left; bottom: parent.bottom; leftMargin: 90; bottomMargin: Theme.barHeight + 20 }
-            text: menuWin.page === "apps" ? "↑↓ выбрать · ENTER призвать · ESC назад" : "↑↓ выбрать · ENTER · ESC закрыть · печатай — поиск"
+            text: menuWin.page === "apps" ? "↑↓ выбрать · ENTER запустить · ESC назад" : "↑↓ выбрать · ENTER · ESC закрыть · печатай — поиск"
             color: Theme.dim
             font.family: Theme.font; font.pixelSize: 16
             renderType: Text.NativeRendering

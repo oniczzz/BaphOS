@@ -1,4 +1,4 @@
-// BaphOS: часть конфига niri. Подключается из ~/.config/niri/config.kdl (его пишет install.sh).
+// Часть конфига niri (оболочка Westside). Подключается из ~/.config/niri/config.kdl (его пишет install.sh).
 // Свои настройки пиши в ~/.config/niri/config.kdl после include — они перекроют эти.
 
 // This config is in the KDL format: https://kdl.dev
@@ -16,7 +16,7 @@ input {
             // For more information, see xkeyboard-config(7).
 
             // For example:
-            // раскладки — в ~/.config/niri/input.kdl (его пишут Настройки BaphOS)
+            // раскладки — в ~/.config/niri/input.kdl (его пишут Настройки оболочки)
             // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
 
             // If this section is empty, niri will fetch xkb settings
@@ -32,7 +32,7 @@ input {
     // Omitting settings disables them, or leaves them at their default values.
     // All commented-out settings here are examples, not defaults.
     touchpad {
-        // тап, прокрутка, скорость — в ~/.config/niri/input.kdl (пишут Настройки BaphOS)
+        // тап, прокрутка, скорость — в ~/.config/niri/input.kdl (пишут Настройки оболочки)
         // off
         // dwt
         // dwtp
@@ -68,7 +68,7 @@ input {
 
     // Focus windows and outputs automatically when moving the mouse into them.
     // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
-    // BaphOS: фокус за мышкой — окно под курсором сразу активно (без прокрутки ленты)
+    // фокус за мышкой — окно под курсором сразу активно (без прокрутки ленты)
     focus-follows-mouse max-scroll-amount="0%"
 }
 
@@ -115,7 +115,7 @@ input {
 layout {
     // Set gaps around windows in logical pixels.
     gaps 6
-    // прозрачный фон рабочих столов: сквозь него видны обои BaphOS (они на подложке, см. layer-rule)
+    // прозрачный фон рабочих столов: сквозь него видны обои (они на подложке, см. layer-rule)
     background-color "transparent"
 
     // When to center a column when changing focus, options are:
@@ -172,13 +172,13 @@ layout {
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
 
         // Color of the ring on the active monitor.
-        active-color "#ff1a1a"
+        active-color "#E8892B"
 
         // Color of the ring on inactive monitors.
         //
         // The focus ring only draws around the active window, so the only place
         // where you can see its inactive-color is on other monitors.
-        inactive-color "#3a0000"
+        inactive-color "#3A2A1C"
 
         // You can also use gradients. They take precedence over solid colors.
         // Gradients are rendered the same as CSS linear-gradient(angle, from, to).
@@ -203,11 +203,11 @@ layout {
         off
 
         width 4
-        active-color "#6b0000"
-        inactive-color "#3a0000"
+        active-color "#7A4A22"
+        inactive-color "#3A2A1C"
 
         // Color of the border around windows that request your attention.
-        urgent-color "#ff1a1a"
+        urgent-color "#E8892B"
 
         // Gradients can use a few different interpolation color spaces.
         // For example, this is a pastel rainbow gradient via in="oklch longer hue".
@@ -274,7 +274,7 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 // оболочка; тема значков программ на панели — как у темы оформления (её пишет bin/baphos-theme)
-spawn-at-startup "sh" "-c" "QS_ICON_THEME=\"$(cat ~/.local/state/baphos/icon-theme 2>/dev/null || echo BaphOS)\" exec qs -c baphos"
+spawn-at-startup "sh" "-c" "QS_ICON_THEME=\"$(cat ~/.local/state/baphos/icon-theme 2>/dev/null || echo Westside)\" exec qs -c baphos"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -303,7 +303,7 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // Animation settings.
 // The wiki explains how to configure individual animations:
 // https://niri-wm.github.io/niri/Configuration:-Animations
-// Анимации BaphOS: короткие и резкие, без пружинистых отскоков (UHD 620)
+// Анимации: короткие и резкие, без пружинистых отскоков (UHD 620)
 animations {
     workspace-switch { spring damping-ratio=1.0 stiffness=1800 epsilon=0.001; }
     horizontal-view-movement { spring damping-ratio=1.0 stiffness=1800 epsilon=0.001; }
@@ -374,24 +374,22 @@ window-rule {
     draw-border-with-background false
 }
 
-// окно Настроек BaphOS — плавающее, по центру
+// окно Настроек — плавающее, по центру
 window-rule {
-    match title="^BaphOS — Настройки$"
-    match title="^Ритуал$"
-    match title="^Подвал$"
+    match title=" — Настройки$"
     open-floating true
 }
 
-// обои BaphOS видны и в обзоре (Mod+O)
+// обои видны и в обзоре (Mod+O)
 layer-rule {
     match namespace="^baphos-wallpaper$"
     place-within-backdrop true
 }
 
-// пиксельные значки BaphOS в оболочке (Пуск, панель)
+// значки темы в оболочке (Пуск, панель)
 environment {
-    QS_ICON_THEME "BaphOS"
-    // Qt-приложения: встроенная в Qt KDE-тема читает ~/.config/kdeglobals (палитра, шрифт, иконки BaphOS)
+    QS_ICON_THEME "Westside"
+    // Qt-приложения: встроенная в Qt KDE-тема читает ~/.config/kdeglobals (палитра, шрифт, иконки)
     // и сообщает «тёмная схема» — пункт «Системная» в Telegram, Prism и т.п. становится тёмным.
     // (qt6ct схему не сообщает — с ним «Системная» была светлой.) KDE_SESSION_VERSION нужен этой теме.
     QT_QPA_PLATFORMTHEME "kde"
@@ -426,8 +424,8 @@ binds {
     Mod+Z hotkey-overlay-title="Свернуть окно" { spawn "qs" "-c" "baphos" "ipc" "call" "window" "minimize"; }
     Mod+Shift+Z hotkey-overlay-title="Вернуть свёрнутое" { spawn "qs" "-c" "baphos" "ipc" "call" "window" "restore"; }
     Mod+G hotkey-overlay-title="Игровой режим" { spawn "qs" "-c" "baphos" "ipc" "call" "game" "toggle"; }
-    Mod+N hotkey-overlay-title="Алтарь" { spawn "qs" "-c" "baphos" "ipc" "call" "altar" "toggle"; }
-    Mod+S hotkey-overlay-title="Настройки BaphOS" { spawn "qs" "-c" "baphos" "ipc" "call" "settings" "toggle"; }
+    Mod+N hotkey-overlay-title="Бумбокс" { spawn "qs" "-c" "baphos" "ipc" "call" "altar" "toggle"; }
+    Mod+S hotkey-overlay-title="Настройки" { spawn "qs" "-c" "baphos" "ipc" "call" "settings" "toggle"; }
     Mod+Shift+W hotkey-overlay-title="Сменить обои" { spawn "qs" "-c" "baphos" "ipc" "call" "wallpaper" "next"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
@@ -696,8 +694,8 @@ binds {
     Mod+Shift+P { power-off-monitors; }
 }
 
-// курсор — по теме оформления: cursor.kdl пишет bin/baphos-theme (BaphOS или Westside)
+// курсор — по теме оформления: cursor.kdl пишет bin/baphos-theme (сейчас Westside)
 include "cursor.kdl"
 
-// эффекты окон: fx.kdl — ссылка на fx-on.kdl или fx-off.kdl («Спокойный режим» в Алтаре)
+// эффекты окон: fx.kdl — ссылка на fx-on.kdl или fx-off.kdl («Спокойный режим» в Бумбоксе)
 include "fx.kdl"

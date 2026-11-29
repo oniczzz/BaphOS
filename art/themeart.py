@@ -1,8 +1,7 @@
 """Палитра генераторов графики для темы.
 
-Генераторы (ui_icons.py, frames.py, emblem.py) по умолчанию рисуют BaphOS в assets/.
-С аргументом-именем темы (python3 art/frames.py westside) берут цвета из themes/<имя>/theme.json,
-раздел "art", и пишут в themes/<имя>/assets/.
+Генераторы (frames.py, emblem.py) берут цвета из themes/<имя>/theme.json, раздел "art",
+и пишут в themes/<имя>/assets/. Имя темы — первый аргумент, по умолчанию westside.
 """
 import json
 import sys
@@ -16,10 +15,8 @@ def theme_name():
 
 
 def art(defaults):
-    """defaults — словарь цветов BaphOS; возвращает (цвета, папка assets) для выбранной темы."""
-    name = theme_name()
-    if not name:
-        return dict(defaults), Path("assets")
+    """defaults — цвета по умолчанию; возвращает (цвета, папка assets) для выбранной темы."""
+    name = theme_name() or "westside"
     cfg = json.loads((ROOT / "themes" / name / "theme.json").read_text())
     colors = dict(defaults)
     colors.update(cfg.get("art", {}))

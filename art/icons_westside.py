@@ -1,7 +1,7 @@
-"""Тема значков Westside (программы, папки, кнопки окна) — свои рисунки 16x16, не перекраска BaphOS.
+"""Тема значков Westside (программы, папки, кнопки окна) — свои рисунки 16x16.
 Улицы 90-х: ЭЛТ-монитор, картонная коробка вместо папки, кассета VHS, мыльница-полароид, бумбокс,
-ящик, железный бак. Тёмная обводка ставится автоматически. Имена и псевдонимы — как у темы BaphOS
-(art/icons.py), так что программы находят свои значки; всего, чего нет, ищется в Adwaita/hicolor.
+ящик, железный бак. Тёмная обводка ставится автоматически. Имена и псевдонимы программ — в NAMES;
+всего, чего нет, ищется в Adwaita/hicolor.
 
 Запуск: python3 art/icons_westside.py [папка]   (по умолчанию themes/westside/icons/Westside;
 курсор туда кладёт art/cursor.py с темой westside)
@@ -12,7 +12,6 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import icons as base  # имена и псевдонимы значков, контексты
 
 ROOT = Path(__file__).resolve().parent.parent
 C = {
@@ -22,6 +21,52 @@ C = {
 }
 OUTLINE = (13, 9, 6, 255)
 D = {}
+
+# имена значков и псевдонимы программ (как ищут их приложения)
+NAMES = [
+    ['utilities-terminal', 'terminal', 'foot', 'kitty', 'Alacritty', 'org.gnome.Console', 'org.codeberg.dnkl.foot', 'java17-openjdk', 'java'],
+    ['system-file-manager', 'org.gnome.Nautilus', 'nautilus', 'folder', 'inode-directory', 'folder-open'],
+    ['web-browser', 'helium-browser', 'helium', 'firefox', 'chromium', 'google-chrome', 'internet-web-browser'],
+    ['steam', 'applications-games', 'input-gaming', 'com.heroicgameslauncher.hgl', 'net.lutris.Lutris', 'io.github.Faugus.faugus-launcher', 'org.prismlauncher.PrismLauncher', 'wine', 'winetricks', 'lutris', 'heroic'],
+    ['discord', 'com.discordapp.Discord', 'internet-chat'],
+    ['org.telegram.desktop', 'telegram', 'telegram-desktop', 'mail-client', 'internet-mail'],
+    ['preferences-system', 'preferences-desktop', 'org.gnome.Settings', 'qt6ct', 'qt5ct', 'nwg-displays', 'wdisplays', 'preferences-desktop-theme', 'preferences-desktop-display', 'systemsettings', 'applications-system', 'org.gnome.tweaks', 'btrfs-assistant', 'scx-manager', 'network.cycles.wdisplays', 'org.cachyos.KernelManager', 'org.cachyos.scx-manager', 'LimineSnapperSync', 'CMakeSetup'],
+    ['utilities-system-monitor', 'btop', 'htop', 'org.gnome.SystemMonitor', 'io.missioncenter.MissionCenter', 'mission-center', 'hwloc', 'lstopo', 'nvtop', 'io.github.benjamimgois.goverlay'],
+    ['accessories-text-editor', 'text-editor', 'nvim', 'micro', 'org.gnome.TextEditor', 'meld', 'org.gnome.Meld', 'text-x-generic', 'gvim', 'vim', 'text-plain', 'text-x-script', 'application-x-shellscript', 'text-x-shellscript', 'text-markdown', 'text-x-markdown', 'text-x-python', 'text-x-python3', 'application-json', 'text-x-log', 'text-x-csrc', 'text-x-chdr', 'text-x-c++src', 'application-javascript', 'text-x-javascript', 'text-html', 'text-css', 'text-x-qml', 'application-xml', 'text-xml', 'application-toml', 'text-x-makefile', 'text-x-readme', 'x-office-document', 'application-x-desktop', 'text-x-kotlin', 'text-x-java'],
+    ['eog', 'org.gnome.eog', 'image-viewer', 'org.gnome.Loupe', 'image-x-generic', 'qview', 'com.interversehq.qView'],
+    ['mpv', 'multimedia-video-player', 'vlc', 'video-x-generic', 'org.gnome.Totem', 'celluloid', 'scrcpy', 'qv4l2', 'qvidcap'],
+    ['pavucontrol', 'org.pulseaudio.pavucontrol', 'multimedia-volume-control', 'helvum', 'org.pipewire.Helvum', 'audio-x-generic', 'audio-volume-high'],
+    ['ark', 'org.kde.ark', 'file-roller', 'org.gnome.FileRoller', 'package-x-generic', 'application-x-archive', 'system-software-install', 'cachyos-pi', 'shelly'],
+    ['com.obsproject.Studio', 'obs', 'media-record', 'gpu-screen-recorder'],
+    ['application-x-executable', 'applications-other', 'cachyos-hello', 'org.cachyos.hello', 'system-run'],
+    ['user-home', 'folder-home', 'user-home-symbolic'],
+    ['folder-download', 'user-download', 'folder-downloads'],
+    ['folder-documents', 'user-documents'],
+    ['folder-pictures', 'user-pictures'],
+    ['folder-music', 'user-music'],
+    ['folder-videos', 'user-videos'],
+    ['user-desktop', 'folder-desktop'],
+    ['user-trash', 'user-trash-full', 'trash-empty', 'trash-full'],
+    ['drive-harddisk', 'drive-harddisk-system', 'drive-removable-media', 'media-removable'],
+    ['window-close-symbolic', 'window-close'],
+    ['window-maximize-symbolic', 'window-maximize'],
+    ['window-restore-symbolic', 'window-restore'],
+    ['window-minimize-symbolic', 'window-minimize'],
+]
+SIZES = (16, 32, 48, 64)
+CONTEXTS = {"apps": "Applications", "places": "Places", "mimetypes": "MimeTypes", "actions": "Actions"}
+
+
+def context(names):
+    n = names[0]
+    if n.startswith("window-"):
+        return "actions"
+    if n.startswith(("folder", "user-", "inode", "drive", "trash")):
+        return "places"
+    if "-x-" in n or n.startswith(("text-", "image-x", "video-x", "audio-x", "package-")):
+        return "mimetypes"
+    return "apps"
+
 
 
 def draw(key, rows):
@@ -334,24 +379,30 @@ def render(rows):
 def main(out):
     out = Path(out)
     dirs = []
-    for size in base.SIZES:
-        for ctx in base.CONTEXTS:
+    for size in SIZES:
+        for ctx in CONTEXTS:
             (out / f"{size}x{size}" / ctx).mkdir(parents=True, exist_ok=True)
             dirs.append((size, ctx))
-    for names in base.ICONS:
+    for names in NAMES:
         rows = D[PICK[names[0]]]
-        ctx = base.context(names)
+        ctx = context(names)
         if names[0].endswith("-symbolic"):
             rects = "".join(f'<rect x="{x}" y="{y}" width="1" height="1"/>'
                             for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != ".")
-            for size in base.SIZES:
+            for size in SIZES:
                 d = out / f"{size}x{size}" / ctx
                 (d / f"{names[0]}.svg").write_text(
                     f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 16 16" '
                     f'shape-rendering="crispEdges"><g fill="#bebebe">{rects}</g></svg>')
+            # и обычные PNG для остальных имён (window-close.png и т.п. — их берёт gtk/gtk.css)
+            img16 = render(rows)
+            for size in SIZES:
+                d = out / f"{size}x{size}" / ctx
+                for alias in names[1:]:
+                    img16.resize((size, size), Image.NEAREST).save(d / f"{alias}.png")
             continue
         img16 = render(rows)
-        for size in base.SIZES:
+        for size in SIZES:
             d = out / f"{size}x{size}" / ctx
             img16.resize((size, size), Image.NEAREST).save(d / f"{names[0]}.png")
             for alias in names[1:]:
@@ -362,7 +413,7 @@ def main(out):
     lines = ["[Icon Theme]", "Name=Westside", "Comment=Westside: значки улиц 90-х и курсор",
              "Inherits=Adwaita,hicolor", "Directories=" + ",".join(f"{s}x{s}/{c}" for s, c in dirs), ""]
     for s, c in dirs:
-        lines += [f"[{s}x{s}/{c}]", f"Size={s}", f"Context={base.CONTEXTS[c]}", "Type=Fixed", ""]
+        lines += [f"[{s}x{s}/{c}]", f"Size={s}", f"Context={CONTEXTS[c]}", "Type=Fixed", ""]
     (out / "index.theme").write_text("\n".join(lines))
     keys = list(dict.fromkeys(PICK.values()))
     prev = Image.new("RGBA", (len(keys) * 68 + 4, 72), (43, 30, 22, 255))
@@ -370,7 +421,7 @@ def main(out):
         im = render(D[k]).resize((64, 64), Image.NEAREST)
         prev.paste(im, (4 + i * 68, 4), im)
     prev.save(ROOT / "themes/westside/assets/preview-icons.png")
-    print(f"westside icon theme: {len(base.ICONS)} значков -> {out}")
+    print(f"westside icon theme: {len(NAMES)} значков -> {out}")
     # курсор Westside: оранжевая заливка, тёмная обводка (нужен xcursorgen)
     import shutil
     if shutil.which("xcursorgen"):

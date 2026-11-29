@@ -259,7 +259,7 @@ PanelWindow {
                     Row { x: 160; y: 18; spacing: 6
                         Repeater { model: 6; Rectangle { width: 6; height: 6; color: ph.bodyDark } } }
                     // эмблема темы
-                    Image { x: 30; y: 12; width: 16; height: 16; smooth: false; source: Theme.asset("sigil/sigil-16.png") }
+                    Image { x: 30; y: 12; width: 16; height: 16; smooth: false; source: Theme.asset("emblem/emblem-16.png") }
 
                     // экран LCD
                     Rectangle {

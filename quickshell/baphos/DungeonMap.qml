@@ -1,10 +1,10 @@
-// BaphOS: «карта подвала» (Mod+Tab) — переключатель окон в духе карты из roguelike-подземелий.
+// «карта района» (Mod+Tab) — переключатель окон в духе карты из roguelike-подземелий.
 //   Каждый монитор — этаж, его рабочие столы — комнаты по коридору, окна — предметы в комнатах.
 //   Где ты сейчас — комната светится; пустой стол — неисследованная «?»; стол со свёрнутыми — тайник.
 //   Внизу табличка «подобранного предмета»: программа и заголовок окна.
 //   ←/→ комната, ↑/↓ этаж, Tab / Shift+Tab — следующее/предыдущее окно, Enter — туда, Esc — закрыть.
 //   Мышь: клик по предмету или комнате. При открытии выбрано предыдущее окно (как Alt+Tab).
-// Вид по теме: style("map") = dungeon (подвал) или district (карта района сверху: мониторы — районы,
+// Вид по теме: style("map") = dungeon (район) или district (карта района сверху: мониторы — районы,
 // столы — кварталы с названиями улиц, коридоры — дороги с разметкой, текущий квартал — «вы здесь»).
 import QtQuick
 import Quickshell
@@ -20,7 +20,7 @@ PanelWindow {
 
     property bool shown: false
     property real t: 0
-    readonly property bool district: Theme.style("map", "dungeon") === "district"
+    readonly property bool district: Theme.style("map", "district") === "district"
     function street(i) { return Theme.streets.length ? Theme.streets[(i - 1) % Theme.streets.length] : String(i) }
     property int blink: 0
 
@@ -151,9 +151,9 @@ PanelWindow {
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 14
-                Image { source: Theme.asset("sigil/sigil-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
+                Image { source: Theme.asset("emblem/emblem-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
                 Text { text: map.district ? "КАРТА РАЙОНА" : "КАРТА ПОДВАЛА"; color: Theme.scarlet; font.family: map.district ? Theme.fontGothic : Theme.font; font.weight: map.district ? Font.Bold : Font.Normal; font.pixelSize: map.district ? 40 : 32; font.bold: !map.district; renderType: Text.NativeRendering }
-                Image { source: Theme.asset("sigil/sigil-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
+                Image { source: Theme.asset("emblem/emblem-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
             }
 
             // этажи
@@ -228,7 +228,7 @@ PanelWindow {
                                                 Rectangle {
                                                     required property int index
                                                     width: (map.roomW - 12) / 6; height: (map.roomH - 12) / 4
-                                                    // подвал — шахматка плит; район — крыши домов вразнобой
+                                                    // район — шахматка плит; район — крыши домов вразнобой
                                                     color: map.district ? ((index * 7 + 3) % 5 < 2 ? Theme.faceHover : "transparent")
                                                          : (index + Math.floor(index / 6)) % 2 ? "transparent" : Theme.bgAlt
                                                 }

@@ -1,4 +1,4 @@
-// BaphOS: вид экрана блокировки — затемнённые обои, сигил, часы, поле пароля.
+// вид экрана блокировки — затемнённые обои, эмблема, часы, поле пароля.
 // Используется и в настоящей блокировке (Lock.qml), и в окне-превью.
 import QtQuick
 import Quickshell
@@ -27,7 +27,7 @@ Rectangle {
 
         Image {
             anchors.horizontalCenter: parent.horizontalCenter
-            source: Theme.asset("sigil/sigil-64.png")
+            source: Theme.asset("emblem/emblem-64.png")
             width: 192; height: 192
             smooth: false
         }
@@ -60,7 +60,7 @@ Rectangle {
                 verticalAlignment: TextInput.AlignVCenter
                 horizontalAlignment: TextInput.AlignHCenter
                 echoMode: TextInput.Password
-                passwordCharacter: "†"
+                passwordCharacter: "★"
                 color: Theme.scarlet
                 font.family: Theme.font
                 font.pixelSize: Theme.fontPx

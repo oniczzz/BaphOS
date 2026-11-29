@@ -1,4 +1,4 @@
-// BaphOS: блокировка сессии (ext-session-lock) с проверкой пароля через PAM.
+// блокировка сессии (ext-session-lock) с проверкой пароля через PAM.
 // Блокируют: IPC lock.lock (Super+Alt+L) и простой 10 минут. Аварийно снять из своего же
 // пользователя (например по SSH): qs -c baphos ipc call lock unlock
 import QtQuick
@@ -13,17 +13,17 @@ Scope {
     property bool busy: false
     property string pending: ""
 
-    // вручную — сначала баннер «душа сохранена», потом замок; по простою — сразу
+    // вручную — сначала баннер, потом замок; по простою — сразу
     function lock() {
         if (sessionLock.locked || delayed.running) return;
-        if (Banner.enabled()) { Banner.show(Theme.s("bannerLock", "ДУША СОХРАНЕНА"), Theme.scarlet); delayed.restart(); }
+        if (Banner.enabled()) { Banner.show(Theme.s("bannerLock", "МИССИЯ ВЫПОЛНЕНА"), Theme.scarlet); delayed.restart(); }
         else lockNow();
     }
     function lockNow() { delayed.stop(); message = ""; sessionLock.locked = true; Sfx.play("lock"); }
     function unlock() {
         if (!sessionLock.locked) return;
         sessionLock.locked = false;
-        Banner.show(Theme.s("bannerUnlock", "ВОЗВРАЩЕНИЕ"), Theme.text);
+        Banner.show(Theme.s("bannerUnlock", "СНОВА НА РАЙОНЕ"), Theme.text);
     }
     Timer { id: delayed; interval: 1300; onTriggered: root.lockNow() }
 
@@ -81,7 +81,7 @@ Scope {
     FloatingWindow {
         id: previewWin
         visible: false
-        title: "BaphOS — превью блокировки"
+        title: Theme.title + " — превью блокировки"
         implicitWidth: 960; implicitHeight: 540
         LockScreen { anchors.fill: parent; message: "так выглядит ошибка пароля" }
     }

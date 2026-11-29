@@ -1,4 +1,4 @@
-// BaphOS: «Свиток клавиш» — шпаргалка (Mod+Shift+/), клик или Esc закрывает.
+// «Свиток клавиш» — шпаргалка (Mod+Shift+/), клик или Esc закрывает.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -21,14 +21,14 @@ PanelWindow {
         ["Mod+D", "Пуск: поиск, ?сеть, >команда"],
         ["Mod+T", "Терминал (kitty)"],
         ["Mod+B", "Браузер (Helium)"],
-        ["Mod+S", "Настройки BaphOS"],
-        ["Mod+N", "Алтарь: звук, свет, Wi-Fi..."],
+        ["Mod+S", "Настройки"],
+        ["Mod+N", "Бумбокс: звук, свет, Wi-Fi..."],
         ["Mod+G", "Игровой режим (тишина)"],
         ["Mod+Z / Shift+Z", "Свернуть окно / вернуть (или клик на панели)"],
         ["Mod+Shift+W", "Сменить обои"],
         ["Super+Alt+L", "Заблокировать"],
         ["Alt+Tab", "Предыдущее окно"],
-        ["Mod+Tab", "Карта подвала (окна)"],
+        ["Mod+Tab", "Карта района (окна)"],
         ["Mod+O", "Обзор столов"],
         ["Mod+Q", "Закрыть окно"],
         ["Mod+F", "Развернуть колонку"],
@@ -63,9 +63,9 @@ PanelWindow {
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 12
-                Image { source: Theme.asset("sigil/sigil-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
-                PixelText { text: "Свиток клавиш"; color: Theme.scarlet; font.pixelSize: 24; anchors.verticalCenter: parent.verticalCenter }
-                Image { source: Theme.asset("sigil/sigil-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
+                Image { source: Theme.asset("emblem/emblem-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
+                PixelText { text: "Шпаргалка клавиш"; color: Theme.scarlet; font.pixelSize: 24; anchors.verticalCenter: parent.verticalCenter }
+                Image { source: Theme.asset("emblem/emblem-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
             }
             Rectangle { width: parent.width; height: 2; color: Theme.dried }
             GridLayout {
@@ -90,7 +90,7 @@ PanelWindow {
                     }
                 }
             }
-            PixelText { anchors.horizontalCenter: parent.horizontalCenter; text: "Mod = клавиша Super (Win). Клик или Esc — свернуть свиток."; color: Theme.dim }
+            PixelText { anchors.horizontalCenter: parent.horizontalCenter; text: "Mod = клавиша Super (Win). Клик или Esc — закрыть."; color: Theme.dim }
         }
     }
 }

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""BaphOS: вырезать область из замороженного кадра экрана, сохранить и/или скопировать.
+"""Вырезать область из замороженного кадра экрана, сохранить и/или скопировать.
 
   baphos-shot <кадр.png> <x> <y> <w> <h> <copy|save|both>
 
-Сохраняет в ~/Pictures/Screenshots/BaphOS-ГГГГММДД-ЧЧММСС.png (для copy — во временный файл),
+Сохраняет в ~/Pictures/Screenshots/Снимок-ГГГГММДД-ЧЧММСС.png (для copy — во временный файл),
 копирует в буфер (wl-copy), присылает уведомление с миниатюрой.
 """
 import os
@@ -25,7 +25,7 @@ def main():
     if mode in ("save", "both"):
         folder = os.path.expanduser("~/Pictures/Screenshots")
         os.makedirs(folder, exist_ok=True)
-        out = os.path.join(folder, time.strftime("BaphOS-%Y%m%d-%H%M%S.png"))
+        out = os.path.join(folder, time.strftime("Снимок-%Y%m%d-%H%M%S.png"))
     else:
         fd, out = tempfile.mkstemp(prefix="baphos-shot-", suffix=".png", dir=os.environ.get("XDG_RUNTIME_DIR"))
         os.close(fd)
@@ -37,7 +37,7 @@ def main():
 
     what = {"copy": "скопирован в буфер", "save": "сохранён", "both": "сохранён и скопирован"}[mode]
     body = f"{w}×{h}" + (f" · {out.replace(os.path.expanduser('~'), '~')}" if mode != "copy" else "")
-    subprocess.run(["notify-send", "-a", "BaphOS", "-i", out, f"Снимок {what}", body], check=False)
+    subprocess.run(["notify-send", "-a", "Скриншот", "-i", out, f"Снимок {what}", body], check=False)
     print(out)
 
 

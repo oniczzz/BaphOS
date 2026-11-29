@@ -1,4 +1,4 @@
-// BaphOS: «Настройки» как в Windows/KDE (Mod+S, Пуск → Настройки, ipc call settings toggle).
+// «Настройки» как в Windows/KDE (Mod+S, Пуск → Настройки, ipc call settings toggle).
 // Слева разделы, справа страница с прокруткой. Страница грузится, только когда открыта.
 import QtQuick
 import QtQuick.Layouts
@@ -10,7 +10,7 @@ FloatingWindow {
     property bool open: false
     signal dismissed()
 
-    title: "BaphOS — Настройки"
+    title: Theme.title + " — Настройки"
     visible: open
     implicitWidth: 1040
     implicitHeight: 680
@@ -40,7 +40,7 @@ FloatingWindow {
     Component { id: appsPage; SetApps {} }
 
     // ── темы: список из themes/index.json; смена — оболочка на лету, терминал — скриптом baphos-theme ──
-    property var themes: [["baphos", "BaphOS"]]
+    property var themes: [["westside", "Westside"]]
     FileView {
         path: Theme.themesDir + "/index.json"
         watchChanges: true
@@ -85,19 +85,19 @@ FloatingWindow {
                             width: 168; height: 98   // 160x90 + рамка: ровно 1/3 сцены 480x270
                             Image { anchors.fill: parent; source: Theme.asset("wallpapers/thumb-" + modelData[0] + ".png"); smooth: false; fillMode: Image.PreserveAspectCrop }
                         }
-                        PixelText { y: 100; text: (parent.cur ? "† " : "") + modelData[1]; color: parent.cur ? Theme.scarlet : Theme.text }
+                        PixelText { y: 100; text: (parent.cur ? "★ " : "") + modelData[1]; color: parent.cur ? Theme.scarlet : Theme.text }
                         MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; onClicked: Store.data.wallpaper = modelData[0] }
                     }
                 }
             }
             PixelSwitch { text: "Живые обои и анимации"; hint: "мерцание, пламя, мозаика, раскрытие Пуска. Выкл — ноль нагрузки"; checked: Store.data.animations; onToggled: v => Store.data.animations = v }
-            PixelSwitch { text: "Спокойный режим"; hint: "выключить сюжет, глитчи, угли, живые обои и эффекты окон — если что-то кажется багом"; checked: Mode.calm; onToggled: v => Store.data.effects = !v }
-            PixelSwitch { text: "Игровой режим сам, когда окно во весь экран"; hint: "игры и видео без глитчей, звуков и всплывающих уведомлений"; checked: Store.data.autoGameMode; onToggled: v => Store.data.autoGameMode = v }
-            PixelSwitch { text: "Звуки"; hint: "колокол уведомлений, шёпот культа, вход в систему"; checked: Store.data.sounds; onToggled: v => Store.data.sounds = v }
-            PixelSwitch { text: "Виджеты на столе"; hint: "Гримуар, Око системы, Литания"; checked: Store.data.widgets; onToggled: v => Store.data.widgets = v }
+            PixelSwitch { text: "Спокойный режим"; hint: "выключить сюжет, частицы, живые обои и эффекты окон — если что-то кажется багом"; checked: Mode.calm; onToggled: v => Store.data.effects = !v }
+            PixelSwitch { text: "Игровой режим сам, когда окно во весь экран"; hint: "игры и видео без звуков и всплывающих уведомлений"; checked: Store.data.autoGameMode; onToggled: v => Store.data.autoGameMode = v }
+            PixelSwitch { text: "Звуки"; hint: "пейджер, раскладушка, кассетник, вход в систему"; checked: Store.data.sounds; onToggled: v => Store.data.sounds = v }
+            PixelSwitch { text: "Виджеты на столе"; hint: "часы, система, музыка"; checked: Store.data.widgets; onToggled: v => Store.data.widgets = v }
             PixelSwitch { text: "Табличка комнаты"; hint: "номер рабочего стола и его окна при переключении"; checked: Store.data.roomSigns; onToggled: v => Store.data.roomSigns = v }
-            PixelSwitch { text: "Баннеры на весь экран"; hint: "«Душа сохранена» при блокировке, «Ты покинул нас» при выходе"; checked: Store.data.banners; onToggled: v => Store.data.banners = v }
-            PixelSwitch { text: "Не беспокоить"; hint: "уведомления только в истории Алтаря"; checked: Store.data.dnd; onToggled: v => Store.data.dnd = v }
+            PixelSwitch { text: "Баннеры на весь экран"; hint: "«Миссия выполнена» при блокировке и выходе"; checked: Store.data.banners; onToggled: v => Store.data.banners = v }
+            PixelSwitch { text: "Не беспокоить"; hint: "уведомления только в истории (Бумбокс → Сообщения)"; checked: Store.data.dnd; onToggled: v => Store.data.dnd = v }
         }
     }
 
@@ -106,28 +106,12 @@ FloatingWindow {
         id: storyPage
         Column {
             spacing: 14
-            SetTitle { text: "Сюжет"; hint: Theme.s("storyHint", "Вымышленная история: в систему проник вирус культа. Он только рисует — ничего не удаляет, не трогает файлы вне ~/.local/state/baphos и не ходит в сеть.") }
-            PixelSwitch { visible: Theme.storyEnabled; text: "Сюжет включён"; hint: "глитчи, послания культа, ритуалы"; checked: Store.data.story; onToggled: v => Store.data.story = v }
-            PixelText { visible: Theme.storyEnabled; text: "Этап заражения: " + Store.data.storyStage + " из 5" }
+            SetTitle { text: "Сюжет"; hint: Theme.s("storyHint", "У этой темы нет сюжета.") }
             PixelSwitch {
                 visible: !!Theme.cfg.streetStory
                 text: "Сообщения от друзей с района"
                 hint: "на пейджер изредка пишут выдуманные друзья; иногда — полезное задание (за проверяемое — деньги)"
                 checked: Store.data.streetStory; onToggled: v => Store.data.streetStory = v
-            }
-            PixelButton {
-                id: reset
-                property bool armed: false
-                width: 280; height: 38
-                active: armed
-                onClicked: { if (armed) { Store.resetStory(); armed = false; } else { armed = true; disarmReset.restart(); } }
-                Timer { id: disarmReset; interval: 3000; onTriggered: reset.armed = false }
-                Row {
-                    anchors.centerIn: parent
-                    spacing: 6
-                    Image { source: Theme.icon("reload", reset.armed ? "scarlet" : "bone"); width: 24; height: 24; smooth: false; anchors.verticalCenter: parent.verticalCenter }
-                    PixelText { text: reset.armed ? "Точно? Всё забудется" : "Сбросить прогресс"; color: reset.armed ? Theme.scarlet : Theme.text; anchors.verticalCenter: parent.verticalCenter }
-                }
             }
         }
     }
@@ -152,13 +136,13 @@ FloatingWindow {
             spacing: 8
             Row {
                 spacing: 14
-                Image { source: Theme.asset("sigil/sigil-128.png"); width: 128; height: 128; smooth: false }
+                Image { source: Theme.asset("emblem/emblem-128.png"); width: 128; height: 128; smooth: false }
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 4
                     Text { text: Theme.title; color: Theme.scarlet; font.family: Theme.fontGothic; font.weight: Theme.fontGothicWeight; font.pixelSize: 48; renderType: Text.NativeRendering }
                     PixelText { text: "версия " + (win.version || "?"); color: Theme.dim }
-                    PixelText { text: "niri + Quickshell · пиксель-арт"; color: Theme.dim }
+                    PixelText { text: "niri + Quickshell · улицы 90-х"; color: Theme.dim }
                 }
             }
             Rectangle { width: parent.width; height: 2; color: Theme.dried }
@@ -172,13 +156,12 @@ FloatingWindow {
                 PixelText { text: SysInfo.memTotalGb.toFixed(1) + " ГБ" }
                 PixelText { text: "Ядро"; color: Theme.scarlet }
                 PixelText { text: win.kernel }
-                PixelText { text: "Бодрствует"; color: Theme.scarlet }
+                PixelText { text: "Работает"; color: Theme.scarlet }
                 PixelText { text: win.uptime }
             }
             Rectangle { width: parent.width; height: 2; color: Theme.dried }
-            PixelText { text: Theme.s("fontCredits", "Шрифты: Monocraft (OFL) · логотип — Jacquard 24 (OFL)"); color: Theme.dim; width: parent.width }
-            PixelText { text: "Иконки интерфейса: Pixelarticons (MIT). Остальная графика — своя."; color: Theme.dim; width: parent.width }
-            PixelText { text: "github.com/oniczzz/BaphOS"; color: Theme.crimson }
+            PixelText { text: Theme.s("fontCredits", "Шрифты: PT Mono, Oswald, Rubik Spray Paint (OFL)"); color: Theme.dim; width: parent.width }
+            PixelText { text: "Вся графика и звуки — свои (генераторы в art/)."; color: Theme.dim; width: parent.width }
         }
     }
 
@@ -199,7 +182,7 @@ FloatingWindow {
                 Row {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 8
-                    Image { source: Theme.asset("sigil/sigil-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
+                    Image { source: Theme.asset("emblem/emblem-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
                     Text { text: Theme.title; color: Theme.scarlet; font.family: Theme.fontGothic; font.weight: Theme.fontGothicWeight; font.pixelSize: 48; renderType: Text.NativeRendering }
                 }
                 Item { width: 1; height: 4 }

@@ -1,4 +1,4 @@
-// BaphOS: табличка комнаты при смене рабочего стола (своего дизайна, в духе табличек испытательных камер):
+// табличка комнаты при смене рабочего стола (своего дизайна, в духе табличек испытательных камер):
 //   крупный номер, «из N», полоска пройденных комнат и пиктограммы окон этой комнаты.
 //   Выезжает слева ступенями, держится секунду с небольшим и уезжает. В игре и спокойном режиме — нет.
 // Вид по теме: style("sign") = room (табличка) или street (зелёный дорожный указатель с названием улицы
@@ -15,7 +15,7 @@ PanelWindow {
     property int idx: 1
     property real k: 0
 
-    readonly property bool street: Theme.style("sign", "room") === "street"
+    readonly property bool street: Theme.style("sign", "street") === "street"
     visible: street ? (p > 0 && p < 1) : k > 0
     anchors { top: true; left: true; right: sign.street }
     margins { top: 24; left: 0 }

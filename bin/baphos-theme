@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# BaphOS: применить тему оформления к терминалу и шеллу.
+# Применить тему оформления к терминалу, шеллу, значкам и курсору.
 #   baphos-theme <имя>    имя — папка themes/<имя>/ (в оболочке тема меняется в Настройках → Вид, сама)
 # Что делает:
 #   kitty/theme.conf                 -> ../themes/<имя>/kitty.conf   (цвета kitty; открытые окна перечитывают конфиг)
 #   ~/.local/state/baphos/theme      -> <репо>/themes/<имя>          (цвета fish и прочее для новых шеллов)
-#   тема значков и курсор (theme.json → iconTheme, по умолчанию BaphOS):
+#   тема значков и курсор (theme.json → iconTheme, по умолчанию Westside):
 #     ~/.local/share/icons/<Имя>      -> themes/<имя>/icons/<Имя>     (если у темы свои значки)
 #     niri/cursor.kdl                  курсор niri (его подключает niri/baphos.kdl)
 #     gsettings icon-theme/cursor-theme, icon_theme в ~/.config/qt6ct/qt6ct.conf
@@ -15,7 +15,7 @@ set -euo pipefail
 
 REPO="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd -P)"
 H="${HOME:?HOME не задан}"
-NAME="${1:-baphos}"
+NAME="${1:-westside}"
 
 [[ "$NAME" =~ ^[a-z0-9_-]+$ ]] || { echo "baphos-theme: плохое имя темы: $NAME" >&2; exit 1; }
 THEME="$REPO/themes/$NAME"
@@ -25,7 +25,7 @@ THEME="$REPO/themes/$NAME"
 if [[ -f "$THEME/kitty.conf" ]]; then
   ln -sfn -- "../themes/$NAME/kitty.conf" "$REPO/kitty/theme.conf"
 else
-  ln -sfn -- "../themes/baphos/kitty.conf" "$REPO/kitty/theme.conf"
+  ln -sfn -- "../themes/westside/kitty.conf" "$REPO/kitty/theme.conf"
 fi
 
 # текущая тема для fish и скриптов
@@ -36,8 +36,8 @@ ln -sfn -- "$THEME" "$H/.local/state/baphos/theme"
 pkill -USR1 -x kitty 2>/dev/null || true
 
 # ── значки и курсор ──
-ICONS="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("iconTheme") or "BaphOS")' "$THEME/theme.json" 2>/dev/null || echo BaphOS)"
-[[ "$ICONS" =~ ^[A-Za-z0-9_-]+$ ]] || ICONS=BaphOS
+ICONS="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("iconTheme") or "Westside")' "$THEME/theme.json" 2>/dev/null || echo Westside)"
+[[ "$ICONS" =~ ^[A-Za-z0-9_-]+$ ]] || ICONS=Westside
 if [[ -d "$THEME/icons/$ICONS" ]]; then
   mkdir -p -- "$H/.local/share/icons"
   ln -sfn -- "$THEME/icons/$ICONS" "$H/.local/share/icons/$ICONS"
@@ -48,7 +48,7 @@ cursor {
     xcursor-size 16
 }
 ' "$ICONS" >"$REPO/niri/cursor.kdl"
-OLD_ICONS="$(cat -- "$H/.local/state/baphos/icon-theme" 2>/dev/null || echo BaphOS)"
+OLD_ICONS="$(cat -- "$H/.local/state/baphos/icon-theme" 2>/dev/null || echo none)"
 printf '%s\n' "$ICONS" >"$H/.local/state/baphos/icon-theme"
 if command -v gsettings >/dev/null 2>&1; then
   gsettings set org.gnome.desktop.interface icon-theme "$ICONS" 2>/dev/null || true

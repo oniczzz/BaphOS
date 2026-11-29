@@ -1,4 +1,4 @@
-// BaphOS: оболочка на Quickshell для niri. Запуск: qs -c baphos
+// оболочка на Quickshell для niri. Запуск: qs -c baphos
 // Пуск с клавиатуры: qs -c baphos ipc call start toggle  (в niri — Mod+D)
 import QtQuick
 import Quickshell
@@ -36,7 +36,6 @@ ShellRoot {
         altarOpen = false;
         startOpen = true;
         Sfx.play("open");
-        Story.onStartOpened();
     }
 
     // экран под фокусом niri — из имени активного выхода
@@ -67,16 +66,16 @@ ShellRoot {
         Embers {}
     }
 
-    // центр управления: «Алтарь» или, по теме, «Бумбокс» (style("altar"))
+    // центр управления: «Бумбокс» или, по теме, «Бумбокс» (style("altar"))
     ControlCenter {
         screen: root.altarScreen
-        open: root.altarOpen && Theme.style("altar", "altar") !== "boombox"
+        open: root.altarOpen && Theme.style("altar", "boombox") !== "boombox"
         onCloseRequested: root.altarOpen = false
         onLockRequested: lock.lock()
     }
     Boombox {
         screen: root.altarScreen
-        open: root.altarOpen && Theme.style("altar", "altar") === "boombox"
+        open: root.altarOpen && Theme.style("altar", "boombox") === "boombox"
         onCloseRequested: root.altarOpen = false
         onLockRequested: lock.lock()
     }
@@ -137,7 +136,6 @@ ShellRoot {
         open: root.startOpen && Theme.startStyle !== "phone"
         onCloseRequested: root.startOpen = false
         onLockRequested: lock.lock()
-        onLaunched: Story.onLaunched()
         onSettingsRequested: { root.startOpen = false; root.settingsOpen = true; }
     }
     PhoneMenu {
@@ -145,7 +143,6 @@ ShellRoot {
         open: root.startOpen && Theme.startStyle === "phone"
         onCloseRequested: root.startOpen = false
         onLockRequested: lock.lock()
-        onLaunched: Story.onLaunched()
         onSettingsRequested: { root.startOpen = false; root.settingsOpen = true; }
     }
 
@@ -158,33 +155,6 @@ ShellRoot {
         screen: root.focusedScreen() || Quickshell.screens[0]
         open: root.keysOpen
         onDismissed: root.keysOpen = false
-    }
-
-    StoryOverlay {
-        screen: root.focusedScreen() || Quickshell.screens[0]
-    }
-
-    RitualWindow {
-        open: Story.ritualOpen
-        onDismissed: Story.ritualOpen = false
-    }
-
-    BasementWindow {
-        open: Story.basementOpen
-        onDismissed: Story.basementOpen = false
-    }
-
-    // сюжет: показать/проверить (qs -c baphos ipc call story <функция>)
-    IpcHandler {
-        target: "story"
-        function stage(n: int): void { Store.data.storyStage = Math.max(0, Math.min(5, n)); Store.data.stageMinutes = 0 }
-        function ritual(n: int): void { Story.offerRitual(Math.max(1, Math.min(3, n))) }
-        function glitch(n: int): void { Story.glitch(n) }
-        function whisper(): void { Story.say() }
-        function basement(): void { Story.basementOpen = true }
-        function lamb(): void { Story.lambWalk() }
-        function intro(): void { Story.intro() }
-        function close(): void { Story.ritualOpen = false; Story.basementOpen = false }
     }
 
     Variants {

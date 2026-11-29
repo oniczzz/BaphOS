@@ -1,68 +1,68 @@
-/* BaphOS: цвета GTK3 (тема adw-gtk3-dark) и GTK4/libadwaita. Один файл на обе версии.
-   Прямые углы и без теней — пиксельный вид и меньше работы видеокарте. */
+/* Westside: цвета GTK3 (тема adw-gtk3-dark) и GTK4/libadwaita. Один файл на обе версии.
+   Прямые углы и без теней — плоский вид и меньше работы видеокарте. */
 
 /* именованные цвета (GTK3 adw-gtk3, libadwaita < 1.6) */
-@define-color accent_color #ff1a1a;
-@define-color accent_bg_color #6b0000;
+@define-color accent_color #e8892b;
+@define-color accent_bg_color #7a4a22;
 @define-color accent_fg_color #ffffff;
-@define-color destructive_color #ff5040;
-@define-color destructive_bg_color #a00000;
+@define-color destructive_color #e05a44;
+@define-color destructive_bg_color #c43a2f;
 @define-color destructive_fg_color #ffffff;
-@define-color success_color #9aab6c;
-@define-color success_bg_color #4c5a34;
-@define-color warning_color #d8b878;
-@define-color warning_bg_color #6a5228;
-@define-color error_color #ff5040;
-@define-color error_bg_color #a00000;
-@define-color window_bg_color #0a0a0a;
-@define-color window_fg_color #d8d8d8;
-@define-color view_bg_color #000000;
-@define-color view_fg_color #d8d8d8;
-@define-color headerbar_bg_color #000000;
-@define-color headerbar_fg_color #ff1a1a;
-@define-color headerbar_border_color #3a0000;
-@define-color headerbar_backdrop_color #0a0a0a;
-@define-color headerbar_shade_color #000000;
-@define-color sidebar_bg_color #050303;
-@define-color sidebar_fg_color #d8d8d8;
-@define-color sidebar_backdrop_color #0a0a0a;
-@define-color sidebar_border_color #3a0000;
-@define-color card_bg_color #120a0a;
-@define-color card_fg_color #d8d8d8;
-@define-color card_shade_color #000000;
-@define-color dialog_bg_color #0a0a0a;
-@define-color dialog_fg_color #d8d8d8;
-@define-color popover_bg_color #0a0a0a;
-@define-color popover_fg_color #d8d8d8;
-@define-color shade_color #000000;
-@define-color scrollbar_outline_color #000000;
-@define-color borders #3a0000;
-@define-color theme_selected_bg_color #6b0000;
+@define-color success_color #8db04e;
+@define-color success_bg_color #4e6a2a;
+@define-color warning_color #f2b45a;
+@define-color warning_bg_color #7a4a22;
+@define-color error_color #e05a44;
+@define-color error_bg_color #c43a2f;
+@define-color window_bg_color #1a120d;
+@define-color window_fg_color #f2e2c4;
+@define-color view_bg_color #140d09;
+@define-color view_fg_color #f2e2c4;
+@define-color headerbar_bg_color #140d09;
+@define-color headerbar_fg_color #e8892b;
+@define-color headerbar_border_color #3a2a1c;
+@define-color headerbar_backdrop_color #1a120d;
+@define-color headerbar_shade_color #140d09;
+@define-color sidebar_bg_color #17100b;
+@define-color sidebar_fg_color #f2e2c4;
+@define-color sidebar_backdrop_color #1a120d;
+@define-color sidebar_border_color #3a2a1c;
+@define-color card_bg_color #2b1e16;
+@define-color card_fg_color #f2e2c4;
+@define-color card_shade_color #140d09;
+@define-color dialog_bg_color #1a120d;
+@define-color dialog_fg_color #f2e2c4;
+@define-color popover_bg_color #1a120d;
+@define-color popover_fg_color #f2e2c4;
+@define-color shade_color #140d09;
+@define-color scrollbar_outline_color #140d09;
+@define-color borders #3a2a1c;
+@define-color theme_selected_bg_color #7a4a22;
 @define-color theme_selected_fg_color #ffffff;
 
 /* CSS-переменные (libadwaita 1.6+) */
 :root {
-  --accent-color: #ff1a1a;
-  --accent-bg-color: #6b0000;
+  --accent-color: #e8892b;
+  --accent-bg-color: #7a4a22;
   --accent-fg-color: #ffffff;
-  --destructive-bg-color: #a00000;
-  --window-bg-color: #0a0a0a;
-  --window-fg-color: #d8d8d8;
-  --view-bg-color: #000000;
-  --view-fg-color: #d8d8d8;
-  --headerbar-bg-color: #000000;
-  --headerbar-fg-color: #ff1a1a;
-  --headerbar-border-color: #3a0000;
-  --headerbar-backdrop-color: #0a0a0a;
-  --sidebar-bg-color: #050303;
-  --sidebar-fg-color: #d8d8d8;
-  --sidebar-border-color: #3a0000;
-  --card-bg-color: #120a0a;
-  --card-fg-color: #d8d8d8;
-  --dialog-bg-color: #0a0a0a;
-  --popover-bg-color: #0a0a0a;
+  --destructive-bg-color: #c43a2f;
+  --window-bg-color: #1a120d;
+  --window-fg-color: #f2e2c4;
+  --view-bg-color: #140d09;
+  --view-fg-color: #f2e2c4;
+  --headerbar-bg-color: #140d09;
+  --headerbar-fg-color: #e8892b;
+  --headerbar-border-color: #3a2a1c;
+  --headerbar-backdrop-color: #1a120d;
+  --sidebar-bg-color: #17100b;
+  --sidebar-fg-color: #f2e2c4;
+  --sidebar-border-color: #3a2a1c;
+  --card-bg-color: #2b1e16;
+  --card-fg-color: #f2e2c4;
+  --dialog-bg-color: #1a120d;
+  --popover-bg-color: #1a120d;
   --window-radius: 0;
-  --border-color: #3a0000;
+  --border-color: #3a2a1c;
 }
 
 /* пиксельно: без скруглений и теней */
@@ -73,29 +73,29 @@
 }
 
 selection, *:selected {
-  background-color: #6b0000;
+  background-color: #7a4a22;
   color: #ffffff;
 }
 
 headerbar .title, .titlebar .title {
-  color: #ff1a1a;
+  color: #e8892b;
 }
 
-/* фокус — алая рамка */
+/* фокус — рамка цвета акцента */
 *:focus-visible {
-  outline-color: #ff1a1a;
+  outline-color: #e8892b;
 }
 
 scrollbar slider {
-  background-color: #6b0000;
+  background-color: #7a4a22;
   min-width: 6px;
   min-height: 6px;
 }
 scrollbar slider:hover {
-  background-color: #ff1a1a;
+  background-color: #e8892b;
 }
 
-/* ── кнопки заголовка окна: пиксельные квадраты (значки — тема BaphOS) ── */
+/* ── кнопки заголовка окна: пиксельные квадраты (значки — тема Westside) ── */
 headerbar button.titlebutton,
 .titlebar button.titlebutton,
 windowcontrols button {
@@ -117,35 +117,35 @@ windowcontrols button > image {
 headerbar button.titlebutton:hover,
 .titlebar button.titlebutton:hover,
 windowcontrols button:hover {
-  background: #3a0000;
-  border-color: #6b0000;
+  background: #3a2a1c;
+  border-color: #7a4a22;
 }
 headerbar button.titlebutton.close:hover,
 .titlebar button.titlebutton.close:hover,
 windowcontrols button.close:hover {
-  background: #ff1a1a;
-  border-color: #ff1a1a;
+  background: #e8892b;
+  border-color: #e8892b;
 }
 headerbar button.titlebutton:active,
 windowcontrols button:active {
-  background: #6b0000;
-  border-color: #ff1a1a;
+  background: #7a4a22;
+  border-color: #e8892b;
 }
 
-/* пиксельные значки кнопок заголовка — прямо из темы BaphOS (путь от ~/.config/gtk-*.0/) */
+/* пиксельные значки кнопок заголовка — прямо из темы Westside (путь от ~/.config/gtk-*.0/) */
 windowcontrols button.close > image,
 headerbar button.titlebutton.close > image {
-  -gtk-icon-source: url("../../.local/share/icons/BaphOS/16x16/actions/window-close.png");
+  -gtk-icon-source: url("../../.local/share/icons/Westside/16x16/actions/window-close.png");
 }
 windowcontrols button.maximize > image,
 headerbar button.titlebutton.maximize > image {
-  -gtk-icon-source: url("../../.local/share/icons/BaphOS/16x16/actions/window-maximize.png");
+  -gtk-icon-source: url("../../.local/share/icons/Westside/16x16/actions/window-maximize.png");
 }
 window.maximized windowcontrols button.maximize > image,
 .maximized headerbar button.titlebutton.maximize > image {
-  -gtk-icon-source: url("../../.local/share/icons/BaphOS/16x16/actions/window-restore.png");
+  -gtk-icon-source: url("../../.local/share/icons/Westside/16x16/actions/window-restore.png");
 }
 windowcontrols button.minimize > image,
 headerbar button.titlebutton.minimize > image {
-  -gtk-icon-source: url("../../.local/share/icons/BaphOS/16x16/actions/window-minimize.png");
+  -gtk-icon-source: url("../../.local/share/icons/Westside/16x16/actions/window-minimize.png");
 }

@@ -1,4 +1,4 @@
-# BaphOS: ff — fastfetch с сигилом (сам при открытии терминала больше не запускается)
-function ff --description 'fastfetch BaphOS'
+# ff — fastfetch с пальмой (сам при открытии терминала не запускается)
+function ff --description 'fastfetch Westside'
     fastfetch $argv
 end

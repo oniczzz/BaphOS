@@ -1,4 +1,4 @@
-// Текст пиксельным шрифтом (по умолчанию Monocraft 16 px).
+// Текст основным шрифтом темы (Theme.font, 16 px).
 import QtQuick
 
 Text {

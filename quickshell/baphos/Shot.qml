@@ -1,4 +1,4 @@
-// BaphOS: состояние скриншота (Mod+Shift+S). Замораживает кадр экрана с фокусом (grim) и
+// состояние скриншота (Mod+Shift+S). Замораживает кадр экрана с фокусом (grim) и
 // отдаёт его ScreenshotTool этого экрана; вырезает и сохраняет bin/baphos-shot.
 pragma Singleton
 import QtQuick

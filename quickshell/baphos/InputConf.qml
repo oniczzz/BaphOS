@@ -1,4 +1,4 @@
-// BaphOS: пишет ~/.config/niri/input.kdl из настроек (раскладки, тачпад, мышь); niri перечитает сам.
+// пишет ~/.config/niri/input.kdl из настроек (раскладки, тачпад, мышь); niri перечитает сам.
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -11,7 +11,7 @@ Singleton {
         const tp = (d.tpTap ? "        tap\n" : "") + (d.tpNatural ? "        natural-scroll\n" : "")
                  + "        accel-speed " + d.tpSpeed.toFixed(2) + "\n";
         const ms = "        accel-speed " + d.mouseSpeed.toFixed(2) + "\n" + (d.mouseFlat ? '        accel-profile "flat"\n' : "");
-        file.setText("// BaphOS: клавиатура, тачпад, мышь. Этот файл пишут Настройки BaphOS (раздел «Клавиатура и мышь»).\n"
+        file.setText("// Клавиатура, тачпад, мышь. Этот файл пишут Настройки оболочки (раздел «Клавиатура и мышь»).\n"
             + "input {\n    keyboard {\n        xkb {\n"
             + '            layout "' + d.kbLayouts + '"\n'
             + (d.kbToggle ? '            options "' + d.kbToggle + '"\n' : "")

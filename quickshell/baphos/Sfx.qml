@@ -1,4 +1,4 @@
-// BaphOS: звуки (assets/sounds, синтез art/sounds.py) через pw-play. Выключаются в Алтаре/Настройках.
+// звуки (assets/sounds, синтез art/sounds.py) через pw-play. Выключаются в Бумбоксе/Настройках.
 // Один и тот же звук — не чаще раза в 150 мс (колесо громкости не превращается в пулемёт).
 pragma Singleton
 import QtQuick

@@ -1,5 +1,5 @@
-// «Бумбокс» — центр управления темы Westside (style("altar") = boombox; у BaphOS — «Алтарь», ControlCenter).
-// Вырастает над панелью справа. Те же функции, что у Алтаря, но в виде магнитолы:
+// «Бумбокс» — центр управления темы Westside (style("altar") = boombox; запасной вариант — ControlCenter).
+// Вырастает над панелью справа. Те же функции, что у центра управления, но в виде магнитолы:
 //   ручка громкости (крутить колесом/тянуть, клик — без звука), ручка микрофона;
 //   эквалайзер = яркость (клик/перетаскивание по полосам); клавиши кассетника = переключатели
 //   (Wi-Fi, BT, Не беспокоить, Ночной свет, Живые обои, Звуки, Игровой и Спокойный режим);
@@ -49,7 +49,7 @@ PanelWindow {
     NumberAnimation { id: showAnim; target: bb; property: "t"; from: 0; to: 1; duration: 260; easing.type: Easing.OutBack }
     NumberAnimation { id: hideAnim; target: bb; property: "t"; to: 0; duration: 160; easing.type: Easing.InCubic; onFinished: bb.shown = false }
 
-    // ── данные (как у Алтаря) ──
+    // ── данные (как у центра управления) ──
     PwObjectTracker { objects: [Pipewire.defaultAudioSink, Pipewire.defaultAudioSource] }
     readonly property var sink: Pipewire.defaultAudioSink?.audio ?? null
     readonly property var source: Pipewire.defaultAudioSource?.audio ?? null

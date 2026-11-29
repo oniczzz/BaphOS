@@ -1,4 +1,4 @@
-// BaphOS: панель задач снизу в стиле Win98 (чёрно-красная).
+// панель задач снизу в стиле Win98 (чёрно-красная).
 //   [Пуск] [окно] [окно] ...      [трей] [♫ плеер] [CPU/RAM] [RU звук батарея] [свеча 21:45]
 import QtQuick
 import QtQuick.Layouts
@@ -51,11 +51,11 @@ PanelWindow {
                 anchors.verticalCenterOffset: parent.parent.sunken ? 1 : 0
                 spacing: 6
                 Image {
-                    source: Theme.asset("sigil/sigil-32.png")
+                    source: Theme.asset("emblem/emblem-32.png")
                     width: 32; height: 32; smooth: false
                     anchors.verticalCenter: parent.verticalCenter
                 }
-                PixelText { text: Story.label("start", "Пуск"); color: Theme.scarlet; font.bold: true; anchors.verticalCenter: parent.verticalCenter }
+                PixelText { text: "Пуск"; color: Theme.scarlet; font.bold: true; anchors.verticalCenter: parent.verticalCenter }
             }
         }
 
@@ -215,7 +215,7 @@ PanelWindow {
             }
         }
 
-        // ── мини-плеер: эквалайзер + бегущая строка (клик — пауза, правый клик — Алтарь) ──
+        // ── мини-плеер: эквалайзер + бегущая строка (клик — пауза, правый клик — Бумбокс) ──
         PixelButton {
             id: media
             readonly property var player: {
@@ -295,7 +295,7 @@ PanelWindow {
             MouseArea { anchors.fill: parent; onClicked: bar.altarClicked() }
         }
 
-        // ── статус: раскладка, звук, батарея (клик — Алтарь, колесо — громкость) ──
+        // ── статус: раскладка, звук, батарея (клик — Бумбокс, колесо — громкость) ──
         PwObjectTracker { objects: [Pipewire.defaultAudioSink] }
         PixelButton {
             id: status
@@ -333,7 +333,7 @@ PanelWindow {
             }
         }
 
-        // ── часы со свечой (клик — Алтарь) ──
+        // ── часы со свечой (клик — Бумбокс) ──
         PixelButton {
             id: clockBtn
             property int tick: 0
