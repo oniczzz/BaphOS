@@ -4,6 +4,8 @@
 //   Внизу табличка «подобранного предмета»: программа и заголовок окна.
 //   ←/→ комната, ↑/↓ этаж, Tab / Shift+Tab — следующее/предыдущее окно, Enter — туда, Esc — закрыть.
 //   Мышь: клик по предмету или комнате. При открытии выбрано предыдущее окно (как Alt+Tab).
+// Вид по теме: style("map") = dungeon (подвал) или district (карта района сверху: мониторы — районы,
+// столы — кварталы с названиями улиц, коридоры — дороги с разметкой, текущий квартал — «вы здесь»).
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -18,6 +20,8 @@ PanelWindow {
 
     property bool shown: false
     property real t: 0
+    readonly property bool district: Theme.style("map", "dungeon") === "district"
+    function street(i) { return Theme.streets.length ? Theme.streets[(i - 1) % Theme.streets.length] : String(i) }
     property int blink: 0
 
     visible: true
@@ -148,7 +152,7 @@ PanelWindow {
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 14
                 Image { source: Theme.asset("sigil/sigil-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
-                Text { text: "КАРТА ПОДВАЛА"; color: Theme.scarlet; font.family: Theme.font; font.pixelSize: 32; font.bold: true; renderType: Text.NativeRendering }
+                Text { text: map.district ? "КАРТА РАЙОНА" : "КАРТА ПОДВАЛА"; color: Theme.scarlet; font.family: map.district ? Theme.fontGothic : Theme.font; font.weight: map.district ? Font.Bold : Font.Normal; font.pixelSize: map.district ? 40 : 32; font.bold: !map.district; renderType: Text.NativeRendering }
                 Image { source: Theme.asset("sigil/sigil-32.png"); width: 32; height: 32; smooth: false; anchors.verticalCenter: parent.verticalCenter }
             }
 
@@ -168,7 +172,7 @@ PanelWindow {
                         Column {
                             width: 120
                             anchors.verticalCenter: parent.verticalCenter
-                            Text { text: "ЭТАЖ " + (floorRow.index + 1); color: Theme.text; font.family: Theme.font; font.pixelSize: 16; font.bold: true; renderType: Text.NativeRendering }
+                            Text { text: (map.district ? "РАЙОН " : "ЭТАЖ ") + (floorRow.index + 1); color: Theme.text; font.family: Theme.font; font.pixelSize: 16; font.bold: true; renderType: Text.NativeRendering }
                             Text { text: floorRow.modelData.output; color: Theme.dim; font.family: Theme.font; font.pixelSize: 12; renderType: Text.NativeRendering }
                         }
                         Row {
@@ -194,21 +198,22 @@ PanelWindow {
                                         visible: room.index < floorRow.modelData.rooms.length - 1
                                         x: parent.width; y: parent.height / 2 - 7
                                         width: map.hall; height: 14
-                                        color: Theme.coal
-                                        border.width: 2; border.color: Theme.dried
+                                        color: map.district ? Theme.bevelLo : Theme.coal
+                                        border.width: 2; border.color: map.district ? Theme.dim : Theme.dried
+                                        Rectangle { visible: map.district; anchors.centerIn: parent; width: parent.width - 6; height: 2; color: Theme.scarlet; opacity: 0.7 }
                                     }
                                     // лестница вниз на следующий этаж (из первой комнаты)
                                     Rectangle {
                                         visible: room.index === 0 && floorRow.index < map.floors.length - 1
                                         x: parent.width / 2 - 7; y: parent.height
                                         width: 14; height: map.floorGap
-                                        color: Theme.coal
-                                        border.width: 2; border.color: Theme.dried
+                                        color: map.district ? Theme.bevelLo : Theme.coal
+                                        border.width: 2; border.color: map.district ? Theme.dim : Theme.dried
                                     }
 
                                     Rectangle {
                                         anchors.fill: parent
-                                        color: room.here ? Theme.blood : room.empty ? "#050303" : Theme.coal
+                                        color: room.here ? Theme.blood : room.empty ? (map.district ? Theme.bgAlt : "#050303") : Theme.coal
                                         border.width: room.sel ? 4 : 3
                                         border.color: room.sel ? (map.blink % 2 ? Theme.scarlet : Theme.text)
                                                     : room.modelData.stash ? Theme.crimson
@@ -223,7 +228,9 @@ PanelWindow {
                                                 Rectangle {
                                                     required property int index
                                                     width: (map.roomW - 12) / 6; height: (map.roomH - 12) / 4
-                                                    color: (index + Math.floor(index / 6)) % 2 ? "transparent" : Theme.bgAlt
+                                                    // подвал — шахматка плит; район — крыши домов вразнобой
+                                                    color: map.district ? ((index * 7 + 3) % 5 < 2 ? Theme.faceHover : "transparent")
+                                                         : (index + Math.floor(index / 6)) % 2 ? "transparent" : Theme.bgAlt
                                                 }
                                             }
                                         }
@@ -231,10 +238,16 @@ PanelWindow {
                                     // номер комнаты
                                     Text {
                                         x: 7; y: 4
-                                        text: room.modelData.stash ? "тайник" : String(room.ws.idx)
+                                        text: room.modelData.stash ? (map.district ? "гараж" : "тайник") : map.district ? map.street(room.ws.idx) : String(room.ws.idx)
                                         color: room.here ? Theme.text : Theme.dim
                                         font.family: Theme.font; font.pixelSize: 12
                                         renderType: Text.NativeRendering
+                                    }
+                                    Text {
+                                        visible: map.district && room.here
+                                        anchors.horizontalCenter: parent.horizontalCenter; y: -22
+                                        text: "▼ ВЫ ЗДЕСЬ"; color: map.blink % 2 ? Theme.scarlet : Theme.text
+                                        font.family: Theme.font; font.pixelSize: 14; font.bold: true
                                     }
                                     Text {
                                         visible: room.empty
@@ -319,7 +332,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: map.selWindow
                               ? (DesktopEntries.heuristicLookup(map.selWindow.app_id)?.name ?? map.selWindow.app_id ?? "?").toUpperCase()
-                              : "ПУСТАЯ КОМНАТА"
+                              : (map.district ? "ПУСТОЙ КВАРТАЛ" : "ПУСТАЯ КОМНАТА")
                         color: Theme.scarlet
                         font.family: Theme.font; font.pixelSize: 32; font.bold: true
                         renderType: Text.NativeRendering
@@ -328,7 +341,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         width: Math.min(implicitWidth, map.width * 0.6)
                         elide: Text.ElideRight
-                        text: map.selWindow ? (map.selWindow.title || "") : "здесь пока никто не живёт"
+                        text: map.selWindow ? (map.selWindow.title || "") : (map.district ? "тут пока никого" : "здесь пока никто не живёт")
                         color: Theme.dim
                         font.family: Theme.font; font.pixelSize: 16
                         renderType: Text.NativeRendering
@@ -338,7 +351,7 @@ PanelWindow {
 
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "←→ комната · ↑↓ этаж · TAB предмет · ENTER войти · ESC уйти"
+                text: map.district ? "←→ квартал · ↑↓ район · TAB окно · ENTER поехать · ESC назад" : "←→ комната · ↑↓ этаж · TAB предмет · ENTER войти · ESC уйти"
                 color: Theme.dim
                 font.family: Theme.font; font.pixelSize: 16
                 renderType: Text.NativeRendering

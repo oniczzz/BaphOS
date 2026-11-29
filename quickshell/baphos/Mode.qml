@@ -12,10 +12,15 @@ Singleton {
     readonly property bool calm: !Store.data.effects
     readonly property bool quiet: calm || Store.data.gameMode || (Store.data.autoGameMode && fullscreen)
 
-    // эффекты окон в niri: переключить ссылку niri/fx.kdl (niri перечитает конфиг сам)
+    // эффекты окон в niri: переключить ссылку niri/fx.kdl (niri перечитает конфиг сам).
+    // У темы может быть свой файл: themes/<тема>/niri-fx-on.kdl (или -off); нет — общий niri/fx-on.kdl.
     function syncNiri() {
-        Quickshell.execDetached(["sh", "-c", 'r=$(dirname "$(readlink -f "$1")"); ln -sfn "fx-$2.kdl" "$r/niri/fx.kdl"',
-                                 "sh", Quickshell.shellDir + "/assets", calm ? "off" : "on"]);
+        Quickshell.execDetached(["sh", "-c",
+            'r=$(dirname "$(readlink -f "$1")"); t="themes/$3/niri-fx-$2.kdl"; ' +
+            'if [ -f "$r/$t" ]; then ln -sfn "../$t" "$r/niri/fx.kdl"; else ln -sfn "fx-$2.kdl" "$r/niri/fx.kdl"; fi',
+            "sh", Quickshell.shellDir + "/assets", calm ? "off" : "on", Theme.id]);
     }
     onCalmChanged: syncNiri()
+    property string themeId: Theme.id
+    onThemeIdChanged: syncNiri()
 }

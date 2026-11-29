@@ -9,7 +9,8 @@
         "notify": "pager",
         "banner": "mission",
         "sign": "street",
-        "altar": "boombox"
+        "altar": "boombox",
+        "map": "district"
     },
     "colors": {
         "bg": "#1A120D",
