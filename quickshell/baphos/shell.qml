@@ -67,9 +67,16 @@ ShellRoot {
         Embers {}
     }
 
+    // центр управления: «Алтарь» или, по теме, «Бумбокс» (style("altar"))
     ControlCenter {
         screen: root.altarScreen
-        open: root.altarOpen
+        open: root.altarOpen && Theme.style("altar", "altar") !== "boombox"
+        onCloseRequested: root.altarOpen = false
+        onLockRequested: lock.lock()
+    }
+    Boombox {
+        screen: root.altarScreen
+        open: root.altarOpen && Theme.style("altar", "altar") === "boombox"
         onCloseRequested: root.altarOpen = false
         onLockRequested: lock.lock()
     }
