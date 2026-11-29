@@ -5,6 +5,11 @@
     "assets": "themes/westside/assets",
     "startStyle": "phone",
     "story": false,
+    "styles": {
+        "notify": "pager",
+        "banner": "mission",
+        "sign": "street"
+    },
     "colors": {
         "bg": "#1A120D",
         "bgAlt": "#22170F",
@@ -29,7 +34,9 @@
         "wsEdge": "#3A2A1C",
         "lcdBg": "#9AAE6A",
         "lcdInk": "#1E2A12",
-        "lcdDim": "#5E7040"
+        "lcdDim": "#5E7040",
+        "signBg": "#2F6A3A",
+        "signInk": "#F2F2E8"
     },
     "fonts": {
         "font": "PT Mono",
@@ -46,8 +53,26 @@
         "widgetMusic": "На районе играет",
         "storyOff": "РАЙОН СПИТ",
         "storyHint": "У этой темы будет свой сюжет: вы вернулись в родной район, на пейджер пишут друзья. Он появится позже.",
-        "fontCredits": "Шрифты: PT Mono, Oswald, Rubik Spray Paint (OFL)"
+        "fontCredits": "Шрифты: PT Mono, Oswald, Rubik Spray Paint (OFL)",
+        "bannerLock": "МИССИЯ ВЫПОЛНЕНА",
+        "bannerUnlock": "СНОВА НА РАЙОНЕ",
+        "bannerLogout": "МИССИЯ ВЫПОЛНЕНА",
+        "bannerReboot": "ДО СКОРОГО",
+        "bannerPoweroff": "КОНЕЦ СМЕНЫ",
+        "bannerWasted": "РАЗРУШЕНО"
     },
+    "streets": [
+        "Пальмовая ул.",
+        "Закатный бульвар",
+        "4-я улица",
+        "Кассетная ул.",
+        "Пыльная авеню",
+        "Ржавый переулок",
+        "Бочковый тупик",
+        "Кирпичная ул.",
+        "Неоновый проезд",
+        "Тихая ул."
+    ],
     "embers": [
         "#F2E2C4",
         "#F2B45A",

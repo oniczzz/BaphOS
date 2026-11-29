@@ -26,8 +26,41 @@ PanelWindow {
     // проявление 0..0.15, держится, гаснет 0.75..1
     readonly property real fade: t < 0.15 ? t / 0.15 : t > 0.75 ? (1 - t) / 0.25 : 1
 
+    readonly property bool mission: Theme.style("banner", "souls") === "mission"
+
+    // ── mission: крупная надпись с толстой чёрной обводкой, выпрыгивает и чуть подрастает ──
     Item {
         anchors.fill: parent
+        visible: ov.mission
+        opacity: ov.fade
+        Rectangle { anchors.fill: parent; color: "black"; opacity: 0.25 }
+        Item {
+            anchors.centerIn: parent
+            anchors.verticalCenterOffset: -parent.height * 0.12
+            width: mLabel.implicitWidth; height: mLabel.implicitHeight
+            scale: ov.t < 0.08 ? 0.6 + 0.46 * ov.t / 0.08 : 1.04 + 0.04 * ov.t
+            // толстая обводка: восемь копий со сдвигом на 5 px
+            Repeater {
+                model: [[-5, -5], [0, -5], [5, -5], [-5, 0], [5, 0], [-5, 5], [0, 5], [5, 5]]
+                Text {
+                    required property var modelData
+                    x: modelData[0]; y: modelData[1]
+                    text: mLabel.text; font: mLabel.font; color: Theme.bevelLo
+                }
+            }
+            Text {
+                id: mLabel
+                text: Banner.text
+                color: Banner.color
+                font.family: Theme.fontGothic; font.weight: Font.Bold; font.pixelSize: 96; font.letterSpacing: 2
+            }
+        }
+    }
+
+    // ── souls: чёрная полоса, надпись медленно наплывает ──
+    Item {
+        anchors.fill: parent
+        visible: !ov.mission
         opacity: ov.fade
         // затемнение экрана
         Rectangle { anchors.fill: parent; color: "black"; opacity: 0.35 }

@@ -2,6 +2,7 @@
 // наплывает, удар. Рисует BannerOverlay (по одному на экран).
 //   Banner.show(текст, цвет)             — просто показать
 //   Banner.leave("logout"|"reboot"|"poweroff") — показать и потом выполнить
+// Вид — по теме: style("banner") = souls (полоса) или mission (крупная надпись с обводкой, без полосы).
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -21,9 +22,9 @@ Singleton {
         Sfx.play("slam", 300, 0.7);
     }
     readonly property var leaving: ({
-        logout:   ["ТЫ ПОКИНУЛ НАС", ["niri", "msg", "action", "quit", "--skip-confirmation"]],
-        reboot:   ["ПЕРЕРОЖДЕНИЕ", ["systemctl", "reboot"]],
-        poweroff: ["ТЬМА", ["systemctl", "poweroff"]],
+        logout:   [Theme.s("bannerLogout", "ТЫ ПОКИНУЛ НАС"), ["niri", "msg", "action", "quit", "--skip-confirmation"]],
+        reboot:   [Theme.s("bannerReboot", "ПЕРЕРОЖДЕНИЕ"), ["systemctl", "reboot"]],
+        poweroff: [Theme.s("bannerPoweroff", "ТЬМА"), ["systemctl", "poweroff"]],
     })
     function leave(kind) {
         const l = leaving[kind];

@@ -77,6 +77,9 @@ Singleton {
     readonly property bool storyEnabled: cfg.story !== false
     // подписи, которые зависят от темы: s("ключ", "текст BaphOS")
     function s(key, def) { return (root.cfg.strings && root.cfg.strings[key]) || def }
+    // вид элементов оболочки: style("notify", "rpg") — у темы может быть свой (pager, mission, street…)
+    function style(key, def) { return (root.cfg.styles && root.cfg.styles[key]) || def }
+    readonly property var streets: cfg.streets || []     // названия улиц для таблички стола (style sign = street)
 
     readonly property int barHeight: 44
     readonly property int border: 2

@@ -16,14 +16,14 @@ Scope {
     // вручную — сначала баннер «душа сохранена», потом замок; по простою — сразу
     function lock() {
         if (sessionLock.locked || delayed.running) return;
-        if (Banner.enabled()) { Banner.show("ДУША СОХРАНЕНА", Theme.scarlet); delayed.restart(); }
+        if (Banner.enabled()) { Banner.show(Theme.s("bannerLock", "ДУША СОХРАНЕНА"), Theme.scarlet); delayed.restart(); }
         else lockNow();
     }
     function lockNow() { delayed.stop(); message = ""; sessionLock.locked = true; Sfx.play("lock"); }
     function unlock() {
         if (!sessionLock.locked) return;
         sessionLock.locked = false;
-        Banner.show("ВОЗВРАЩЕНИЕ", Theme.text);
+        Banner.show(Theme.s("bannerUnlock", "ВОЗВРАЩЕНИЕ"), Theme.text);
     }
     Timer { id: delayed; interval: 1300; onTriggered: root.lockNow() }
 

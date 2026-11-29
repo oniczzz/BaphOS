@@ -113,6 +113,7 @@ ShellRoot {
     IpcHandler {
         target: "banner"
         function say(text: string): void { Banner.show(text, Theme.scarlet) }
+        function wasted(): void { Banner.show(Theme.s("bannerWasted", "РАЗРУШЕНО"), Theme.alarm) }
     }
 
     Variants {
