@@ -3,7 +3,7 @@
     "title": "Westside",
     "description": "Улицы 90-х: пыльный закат, асфальт, пейджеры и баллончики",
     "assets": "themes/westside/assets",
-    "startStyle": "persona",
+    "startStyle": "phone",
     "story": false,
     "colors": {
         "bg": "#1A120D",
@@ -26,7 +26,10 @@
         "barBg": "#22170F",
         "wsBusy": "#D8C8A8",
         "wsIdle": "#5A4636",
-        "wsEdge": "#3A2A1C"
+        "wsEdge": "#3A2A1C",
+        "lcdBg": "#9AAE6A",
+        "lcdInk": "#1E2A12",
+        "lcdDim": "#5E7040"
     },
     "fonts": {
         "font": "PT Mono",

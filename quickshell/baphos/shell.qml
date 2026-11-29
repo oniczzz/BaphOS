@@ -120,9 +120,18 @@ ShellRoot {
         BannerOverlay {}
     }
 
+    // Пуск: стиль выбирается отдельно от темы (Theme.startStyle); окна живут оба, открывается нужный
     StartMenu {
         screen: root.startScreen
-        open: root.startOpen
+        open: root.startOpen && Theme.startStyle !== "phone"
+        onCloseRequested: root.startOpen = false
+        onLockRequested: lock.lock()
+        onLaunched: Story.onLaunched()
+        onSettingsRequested: { root.startOpen = false; root.settingsOpen = true; }
+    }
+    PhoneMenu {
+        screen: root.startScreen
+        open: root.startOpen && Theme.startStyle === "phone"
         onCloseRequested: root.startOpen = false
         onLockRequested: lock.lock()
         onLaunched: Story.onLaunched()

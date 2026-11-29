@@ -45,6 +45,9 @@ Singleton {
     readonly property color dim: c("dim", "#787070")
     readonly property color alarm: c("alarm", "#ff1a1a")   // тревога (мигалка)
     readonly property color info: c("info", "#a00000")     // инфо (синяя мигалка)
+    readonly property color lcdBg: c("lcdBg", "#1a0505")        // экранчик телефона/пейджера
+    readonly property color lcdInk: c("lcdInk", "#ff1a1a")
+    readonly property color lcdDim: c("lcdDim", "#6b0000")
     readonly property color barBg: c("barBg", "#0c0606")        // фон панели задач
     readonly property color wsBusy: c("wsBusy", "#a8a0a0")      // стол с окнами
     readonly property color wsIdle: c("wsIdle", "#3a3434")      // пустой стол

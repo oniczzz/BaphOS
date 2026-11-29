@@ -67,7 +67,7 @@ FloatingWindow {
             }
             Choice {
                 label: "Стиль Пуска"
-                options: [["theme", "Как у темы"], ["persona", "Persona"]]
+                options: [["theme", "Как у темы"], ["persona", "Persona"], ["phone", "Раскладушка"]]
                 current: Store.data.startStyle
                 onPicked: v => Store.data.startStyle = v
             }
