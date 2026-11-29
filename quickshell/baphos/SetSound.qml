@@ -1,4 +1,5 @@
-// Настройки → Звук: устройство вывода и ввода (клик — сделать основным), громкость каждого.
+// Настройки → Звук: устройство вывода и ввода (клик — сделать основным), громкость каждого,
+// ниже — громкость отдельных приложений.
 import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
@@ -54,6 +55,28 @@ Column {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    Column {
+        width: page.width
+        spacing: 6
+        PixelText { text: "Приложения"; color: Theme.scarlet }
+        PixelText {
+            visible: apps.streams.length === 0
+            text: "Сейчас ничто не звучит."
+            color: Theme.dim
+        }
+        Bevel {
+            visible: apps.streams.length > 0
+            kind: "well"
+            width: parent.width
+            height: apps.implicitHeight + 12
+            AppMixer {
+                id: apps
+                details: true
+                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 6 }
             }
         }
     }

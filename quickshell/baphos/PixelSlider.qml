@@ -5,6 +5,7 @@ Item {
     id: sl
     property real value: 0             // 0..1
     property string icon: ""
+    property string iconSource: ""     // готовый путь к картинке (значок приложения) вместо пиксельного icon
     property bool muted: false
     signal moved(real value)
     signal iconClicked()
@@ -14,8 +15,11 @@ Item {
     Image {
         id: ic
         anchors { left: parent.left; verticalCenter: parent.verticalCenter }
-        width: 24; height: 24; smooth: false
-        source: sl.icon ? Theme.icon(sl.icon, sl.muted ? "dim" : "bone") : ""
+        width: 24; height: 24
+        source: sl.iconSource || (sl.icon ? Theme.icon(sl.icon, sl.muted ? "dim" : "bone") : "")
+        smooth: sl.iconSource !== ""
+        sourceSize: Qt.size(24, 24)
+        opacity: sl.iconSource && sl.muted ? 0.35 : 1
         MouseArea { anchors.fill: parent; anchors.margins: -4; onClicked: sl.iconClicked() }
     }
     Bevel {

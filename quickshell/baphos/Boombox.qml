@@ -1,4 +1,4 @@
-// «Бумбокс» — центр управления темы Westside (style("altar") = boombox; запасной вариант — ControlCenter).
+// «Бумбокс» — центр управления (Win+N, клик по часам).
 // Вырастает над панелью справа. Те же функции, что у центра управления, но в виде магнитолы:
 //   ручка громкости (крутить колесом/тянуть, клик — без звука), ручка микрофона;
 //   эквалайзер = яркость (клик/перетаскивание по полосам); клавиши кассетника = переключатели
@@ -334,7 +334,7 @@ PanelWindow {
             Row {
                 x: 8; y: 6; spacing: 10
                 Repeater {
-                    model: [["track", "ТРЕК"], ["cal", "КАЛЕНДАРЬ"], ["inbox", "СООБЩЕНИЯ (" + Inbox.items.length + ")"]]
+                    model: [["track", "ТРЕК"], ["mix", "МИКШЕР"], ["cal", "КАЛЕНДАРЬ"], ["inbox", "СООБЩЕНИЯ (" + Inbox.items.length + ")"]]
                     Text {
                         required property var modelData
                         text: (bb.lcdTab === modelData[0] ? "▶" : " ") + modelData[1]
@@ -355,11 +355,25 @@ PanelWindow {
                 color: Theme.lcdInk; font.family: Theme.fontMono; font.pixelSize: 20; font.bold: true
             }
         }
-        // календарь и сообщения раскрываются над LCD (поверх деки)
+        // микшер, календарь и сообщения раскрываются над LCD (поверх деки)
         Rectangle {
             visible: bb.lcdTab !== "track"
             x: 24; y: 96; width: 592; height: 410
-            color: Theme.lcdBg; border.width: 3; border.color: Theme.bevelLo
+            color: bb.lcdTab === "mix" ? Theme.bgAlt : Theme.lcdBg; border.width: 3; border.color: Theme.bevelLo
+            // микшер: громкость каждого приложения, которое сейчас звучит
+            Item {
+                visible: bb.lcdTab === "mix"
+                anchors.fill: parent; anchors.margins: 12
+                Text { text: "ГРОМКОСТЬ ПРИЛОЖЕНИЙ"; color: Theme.scarlet; font.family: Theme.fontMono; font.pixelSize: 14; font.bold: true }
+                Flickable {
+                    y: 26; width: parent.width; height: parent.height - 26
+                    clip: true
+                    contentHeight: mixer.implicitHeight
+                    boundsBehavior: Flickable.StopAtBounds
+                    AppMixer { id: mixer; width: parent.width; details: true }
+                }
+                Text { anchors.centerIn: parent; visible: mixer.streams.length === 0; text: "Сейчас ничто не звучит."; color: Theme.dim; font.family: Theme.fontMono; font.pixelSize: 16 }
+            }
             // календарь
             Column {
                 visible: bb.lcdTab === "cal"
